@@ -4,405 +4,509 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LyricSync — Your Music, Your Lyrics</title>
+<meta name="theme-color" content="#111111">
+<title>LyricSync — Music & Lyrics</title>
 <style>
 :root {
-  --accent: #b99aff;
-  --panel: rgba(27, 20, 43, .82);
+  --bg: #111111;
+  --surface: rgba(35,35,35,.88);
+  --surface2: #292929;
+  --text: #f5f5f5;
+  --muted: #999999;
+  --line: rgba(255,255,255,.12);
+  --accent: #ffffff;
   --blur: 12px;
-  --text: #f7f2ff;
+  --opacity: .88;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
   min-height: 100vh;
-  background: #100b19;
   color: var(--text);
+  background: var(--bg);
   font-family: Inter, "Noto Sans TC", Arial, sans-serif;
 }
-#background {
+#backdrop {
+  position: fixed;
+  inset: -20px;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse at 20% 10%, #555 0%, transparent 42%),
+    linear-gradient(135deg,#111,#292929 55%,#080808);
+  background-size: cover;
+  background-position: center;
+  filter: blur(var(--blur));
+  transform: scale(1.04);
+}
+#shade {
   position: fixed;
   inset: 0;
-  z-index: -2;
-  background: radial-gradient(circle at 20% 10%, #503477, #171021 55%, #09070e);
-}
-#background::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(9, 6, 15, .32);
-}
-#backgroundImage {
-  position: absolute;
-  inset: -20px;
-  background-position: center;
-  background-size: cover;
-  filter: blur(var(--blur));
-  opacity: .75;
+  z-index: -1;
+  background: rgba(0,0,0,.42);
+  pointer-events: none;
 }
 header {
-  max-width: 1150px;
+  max-width: 1180px;
   margin: auto;
   padding: 25px 24px;
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
 }
 .logo {
   font-size: 25px;
   font-weight: 850;
-  letter-spacing: -1px;
+  letter-spacing: -1.2px;
 }
-.logo span { color: var(--accent); }
-.header-note { color: #b8a9cb; font-size: 12px; }
+.logo span { color: #999; }
+.tagline {
+  font-size: 11px;
+  color: #aaa;
+  letter-spacing: 2px;
+}
 main {
-  max-width: 1150px;
-  padding: 10px 24px 60px;
+  max-width: 1180px;
+  padding: 8px 24px 55px;
   margin: auto;
 }
-h1 {
-  font-size: clamp(30px, 5vw, 50px);
-  margin: 15px 0 8px;
-  letter-spacing: -1.5px;
+.hero { margin: 15px 0 25px; }
+.hero h1 {
+  font-size: clamp(32px,5vw,52px);
+  margin: 0 0 8px;
+  letter-spacing: -2px;
 }
-.subtitle { color: #b8a9c9; margin-bottom: 28px; }
+.hero p { color: var(--muted); margin: 0; }
 .panel {
-  background: var(--panel);
+  background: var(--surface);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(211,190,255,.14);
-  border-radius: 20px;
-  padding: 22px;
-  margin-bottom: 18px;
-  box-shadow: 0 15px 45px rgba(0,0,0,.2);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 21px;
+  margin-bottom: 17px;
+  box-shadow: 0 12px 38px rgba(0,0,0,.22);
 }
-.panel h2 { font-size: 17px; margin: 0 0 16px; }
+h2 {
+  margin: 0 0 15px;
+  font-size: 16px;
+  letter-spacing: .2px;
+}
 label {
   display: block;
-  font-size: 13px;
-  color: #d2c4e5;
-  margin: 13px 0 7px;
+  color: #c3c3c3;
+  font-size: 12px;
+  margin: 12px 0 7px;
 }
 input, textarea, select {
   width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
   color: white;
-  background: rgba(9,6,16,.65);
-  border: 1px solid rgba(199,174,238,.2);
-  border-radius: 11px;
-  padding: 12px 13px;
+  background: rgba(0,0,0,.38);
   font: inherit;
   outline: none;
 }
 input:focus, textarea:focus, select:focus {
-  border-color: var(--accent);
+  border-color: #aaa;
 }
+input[type="range"] { padding: 0; accent-color: white; }
+input[type="color"] { height: 42px; padding: 3px; }
 textarea {
-  min-height: 150px;
+  min-height: 125px;
   resize: vertical;
   line-height: 1.7;
 }
-input[type="color"] {
-  height: 43px;
-  padding: 4px;
-}
-input[type="range"] { accent-color: var(--accent); padding: 0; }
 button {
-  border: 0;
-  border-radius: 11px;
-  padding: 12px 17px;
-  font-weight: 700;
-  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #383838;
   color: white;
-  background: #7352a5;
-  transition: .2s;
+  padding: 11px 15px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: .18s;
 }
-button:hover { filter: brightness(1.15); transform: translateY(-1px); }
-button.primary {
-  color: #1b1029;
-  background: linear-gradient(120deg, #d8c4ff, #a77ce5);
+button:hover { background: #505050; }
+button:disabled { opacity: .4; cursor: not-allowed; }
+button.white {
+  background: #f2f2f2;
+  color: #111;
+  border-color: white;
 }
-button.secondary {
-  background: rgba(255,255,255,.1);
-  border: 1px solid rgba(255,255,255,.12);
-}
-button.danger { background: #713d58; }
-.button-row {
+button.white:hover { background: #d5d5d5; }
+button.outline { background: transparent; }
+button.red { background: #572f2f; }
+.row {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   gap: 9px;
-  margin-top: 12px;
+  flex-wrap: wrap;
 }
-.url-row {
+.urlrow {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 10px;
+  gap: 9px;
 }
-.player-wrap {
+.playerbox {
+  aspect-ratio: 16/9;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #08060c;
-  border-radius: 15px;
+  background: #080808;
+  border-radius: 13px;
   overflow: hidden;
-  margin-top: 15px;
+  margin-top: 14px;
 }
-#player, #player iframe {
+#ytPlayer, #ytPlayer iframe {
   width: 100%;
   height: 100%;
 }
-.player-placeholder {
+.placeholder {
   height: 100%;
   display: grid;
   place-items: center;
-  color: #a99bbd;
+  color: #999;
   text-align: center;
+  padding: 15px;
 }
-.player-placeholder span { font-size: 48px; display: block; }
+.placeholder b {
+  display: block;
+  font-size: 45px;
+  margin-bottom: 8px;
+  font-weight: 300;
+}
 .status {
-  color: #b9a8ce;
+  color: #aaa;
   font-size: 12px;
   margin-top: 10px;
+  line-height: 1.6;
 }
-.lyrics-header {
+.small {
+  color: #999;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.section-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
 }
-#lyrics {
-  text-align: center;
-  min-height: 280px;
-  padding: 30px 8px;
-  overflow: hidden;
+#nowTime {
+  font-size: 24px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
 }
-.lyric-line {
-  padding: 13px 10px;
+.lyrics {
+  max-height: 510px;
+  overflow-y: auto;
+  padding: 18px 4px;
+  scroll-behavior: smooth;
+}
+.lyrics::-webkit-scrollbar { width: 5px; }
+.lyrics::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 9px;
+}
+.lyric {
+  padding: 14px 12px;
   border-radius: 12px;
-  color: #a99db9;
+  text-align: center;
+  color: #858585;
   cursor: pointer;
-  transition: .25s;
-  line-height: 1.6;
+  transition: .2s;
+  line-height: 1.55;
+  margin: 4px 0;
 }
-.lyric-line .original {
+.lyric:hover { background: rgba(255,255,255,.06); }
+.lyric .original {
   display: block;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 650;
 }
-.lyric-line .translation {
+.lyric .translation {
   display: block;
+  color: #999;
   font-size: 14px;
   margin-top: 5px;
-  color: #a99ab9;
 }
-.lyric-line.active {
-  background: rgba(163,120,225,.2);
-  color: white;
-  transform: scale(1.025);
+.lyric.active {
+  color: #fff;
+  background: rgba(255,255,255,.12);
 }
-.lyric-line.active .original {
-  color: #e4d4ff;
-  font-size: 22px;
-}
-.lyric-line.active .translation {
-  color: #d2baff;
-  font-size: 16px;
-}
-.lyric-line.near { color: #d0c4df; }
+.lyric.active .original { font-size: 21px; }
+.lyric.active .translation { color: #ddd; font-size: 16px; }
 .empty {
-  color: #a99bb9;
-  padding: 50px 10px;
+  padding: 45px 10px;
+  text-align: center;
+  color: #999;
   line-height: 1.8;
 }
-.small-note {
-  font-size: 12px;
-  line-height: 1.7;
-  color: #ad9fbd;
+.editor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
 }
-.settings-grid {
+.edit-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0,1fr));
-  gap: 15px;
+  grid-template-columns: 42px minmax(0,1fr) minmax(0,1fr) 110px;
+  gap: 8px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--line);
+  background: rgba(0,0,0,.17);
+  border-radius: 12px;
 }
-select option { background: #21172e; }
-footer {
+.edit-row.selected { border-color: #aaa; background: rgba(255,255,255,.08); }
+.line-num {
+  color: #999;
   text-align: center;
-  color: #81738f;
   font-size: 12px;
-  padding: 25px;
 }
-@media(max-width:650px) {
+.edit-row input {
+  min-width: 0;
+  padding: 9px;
+  font-size: 12px;
+}
+.time-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.time-actions button {
+  padding: 7px 5px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+}
+footer {
+  color: #777;
+  text-align: center;
+  padding: 20px;
+  font-size: 11px;
+}
+@media(max-width:700px) {
   header { padding: 20px 16px; }
-  main { padding: 5px 14px 40px; }
-  .panel { padding: 17px; }
-  .url-row { grid-template-columns: 1fr; }
-  .settings-grid { grid-template-columns: 1fr; }
-  .lyric-line .original { font-size: 16px; }
+  main { padding: 5px 13px 40px; }
+  .panel { padding: 16px; }
+  .urlrow { grid-template-columns: 1fr; }
+  .edit-row {
+    grid-template-columns: 28px 1fr 1fr;
+  }
+  .time-actions {
+    grid-column: 2 / 4;
+    flex-direction: row;
+  }
+  .time-actions button { flex: 1; }
+  .grid2 { grid-template-columns: 1fr; }
+  .lyric .original { font-size: 16px; }
 }
 </style>
 </head>
+
 <body>
-<div id="background"><div id="backgroundImage"></div></div>
+<div id="backdrop"></div>
+<div id="shade"></div>
 
 <header>
-  <div class="logo">Lyric<span>Sync</span></div>
-  <div class="header-note">YOUR MUSIC · YOUR LYRICS</div>
+  <div class="logo">LyricSync<span>.</span></div>
+  <div class="tagline">MUSIC · LYRICS · MOMENTS</div>
 </header>
 
 <main>
-  <h1>Feel every <span style="color:#c4a7ff">word.</span></h1>
-  <div class="subtitle">讓每一句歌詞，都跟著音樂一起跳動。</div>
+  <section class="hero">
+    <h1>Listen in <span style="color:#999">silence.</span></h1>
+    <p>Every word, right on time.</p>
+  </section>
 
   <section class="panel">
-    <h2>01 — 播放你的 MV</h2>
+    <h2>01 / VIDEO PLAYER</h2>
     <label for="videoUrl">YouTube MV 網址</label>
-    <div class="url-row">
-      <input id="videoUrl" placeholder="貼上 YouTube 影片網址，例如 https://youtu.be/...">
-      <button class="primary" onclick="loadVideo()">載入 MV</button>
+    <div class="urlrow">
+      <input id="videoUrl" placeholder="https://www.youtube.com/watch?v=...">
+      <button class="white" onclick="loadVideo()">載入影片</button>
     </div>
-    <div class="player-wrap" id="playerWrap">
-      <div class="player-placeholder" id="placeholder">
-        <div><span>♫</span>貼上影片網址，開始播放你的音樂</div>
+    <div class="playerbox" id="playerBox">
+      <div class="placeholder" id="placeholder">
+        <div><b>▶</b>貼上 YouTube 網址以載入 MV</div>
       </div>
     </div>
-    <div class="status" id="playerStatus">尚未載入影片</div>
+    <div class="row" style="justify-content:space-between;margin-top:12px">
+      <span class="status" id="playerStatus">尚未載入影片</span>
+      <strong id="nowTime">00:00.00</strong>
+    </div>
   </section>
 
   <section class="panel">
-    <h2>02 — 準備歌詞</h2>
-    <p class="small-note">
-      支援 LRC 時間戳格式。你也可以貼上沒有時間戳的歌詞，再自行補上時間。
-      請使用自己有權使用的歌詞內容。
+    <h2>02 / IMPORT LYRICS</h2>
+    <p class="small">
+      可以貼上原文歌詞，也可以上傳 LRC 檔案。普通歌詞沒有時間戳，需要在下方逐句校準。
     </p>
+    <label for="originalInput">原文歌詞</label>
+    <textarea id="originalInput" placeholder="貼上原文歌詞，每行一句。&#10;或使用 LRC 格式：&#10;[00:12.00]First lyric line&#10;[00:16.50]Second lyric line"></textarea>
 
-    <label for="originalLyrics">原文歌詞（支援 LRC）</label>
-    <textarea id="originalLyrics" placeholder="[00:12.00]第一句原文歌詞&#10;[00:16.50]第二句原文歌詞&#10;[00:21.00]第三句原文歌詞"></textarea>
-
-    <div class="button-row">
-      <button class="secondary" onclick="document.getElementById('lrcFile').click()">上傳 LRC 檔案</button>
-      <input id="lrcFile" type="file" accept=".lrc,.txt" hidden onchange="readLrc(event)">
-      <button class="secondary" onclick="openTranslator()">用 Google 翻譯原文</button>
-      <button class="primary" onclick="loadLyrics()">載入原文歌詞</button>
+    <div class="row" style="margin-top:10px">
+      <button class="outline" onclick="document.getElementById('lrcFile').click()">上傳 LRC 檔案</button>
+      <input id="lrcFile" type="file" accept=".lrc,.txt" hidden onchange="readLRC(event)">
+      <button class="outline" onclick="openTranslate()">Google 翻譯</button>
+      <button class="white" onclick="importLyrics()">載入歌詞</button>
     </div>
 
-    <label for="translatedLyrics">繁體中文翻譯</label>
-    <textarea id="translatedLyrics" placeholder="把翻譯後的歌詞貼在這裡。&#10;每一行請對應原文的同一行。"></textarea>
-
-    <div class="button-row">
-      <button class="primary" onclick="loadLyrics()">更新雙語歌詞</button>
-      <button class="secondary" onclick="clearLyrics()">清除歌詞</button>
+    <label for="translationInput">繁體中文翻譯（每行對應原文同一行）</label>
+    <textarea id="translationInput" placeholder="貼上繁體中文翻譯，每行對應原文同一行。"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="white" onclick="applyTranslations()">更新翻譯</button>
+      <button class="outline" onclick="clearAllLyrics()">清除全部</button>
     </div>
-    <p class="small-note">
-      提示：按「用 Google 翻譯原文」會開啟翻譯頁面。
-      翻譯完成後，請複製結果貼回上方翻譯欄。
-      翻譯服務的結果可能需要自行校對。
+    <p class="small">
+      提醒：翻譯工具不會自動回填本頁，請複製翻譯結果後貼回翻譯欄。
     </p>
   </section>
 
   <section class="panel">
-    <div class="lyrics-header">
-      <h2>03 — Lyrics 歌詞</h2>
-      <span class="small-note">原文 ＋ 繁體中文</span>
+    <div class="section-head">
+      <h2>03 / LIVE LYRICS</h2>
+      <span class="small">ORIGINAL + 繁體中文</span>
     </div>
-    <div id="lyrics">
-      <div class="empty">
-        歌詞將在這裡顯示。<br>
-        載入有時間戳的歌詞後，就能跟隨 MV 同步。
-      </div>
+    <div class="lyrics" id="lyricsDisplay">
+      <div class="empty">載入歌詞後，這裡會顯示逐句歌詞。</div>
     </div>
     <div class="status" id="syncStatus">等待歌詞載入</div>
   </section>
 
   <section class="panel">
-    <h2>04 — 個人化外觀</h2>
-    <div class="settings-grid">
+    <div class="section-head">
+      <h2>04 / TIMING STUDIO</h2>
+      <strong id="selectedLabel" class="small">尚未選取歌詞</strong>
+    </div>
+    <p class="small">
+      操作方式：播放 MV，當歌手唱到某一句時，選取該句並按「記錄目前時間」。
+      也可以暫停影片，再精細調整時間。
+    </p>
+    <div class="row" style="margin:12px 0">
+      <button class="white" onclick="recordSelected()">記錄目前播放時間</button>
+      <button class="outline" onclick="addLine()">＋ 新增歌詞行</button>
+      <button class="outline" onclick="saveProject()">儲存專案</button>
+    </div>
+    <div class="status" id="editorStatus">每句歌詞都可以獨立校準時間。</div>
+    <div class="editor-list" id="editorList"></div>
+  </section>
+
+  <section class="panel">
+    <h2>05 / APPEARANCE</h2>
+    <div class="grid2">
       <div>
-        <label for="bgMode">背景模式</label>
-        <select id="bgMode" onchange="updateBackground()">
-          <option value="purple">深紫色（預設）</option>
-          <option value="gradient">自訂漸層</option>
-          <option value="image">上傳背景圖片</option>
+        <label for="backgroundMode">背景樣式</label>
+        <select id="backgroundMode" onchange="changeBackground()">
+          <option value="mono">黑白灰漸層</option>
+          <option value="black">純黑</option>
+          <option value="gray">霧灰</option>
+          <option value="photo">自訂背景圖片</option>
         </select>
       </div>
       <div>
-        <label for="bgColor">背景主色</label>
-        <input type="color" id="bgColor" value="#503477" onchange="updateBackground()">
+        <label for="backgroundFile">上傳背景圖片</label>
+        <input id="backgroundFile" type="file" accept="image/*" onchange="setBackgroundImage(event)">
       </div>
       <div>
-        <label for="bgColor2">漸層第二色</label>
-        <input type="color" id="bgColor2" value="#171021" onchange="updateBackground()">
+        <label for="blurRange">背景模糊：<span id="blurLabel">12</span> px</label>
+        <input id="blurRange" type="range" min="0" max="30" value="12" oninput="setBlur()">
       </div>
       <div>
-        <label for="bgFile">上傳背景圖片</label>
-        <input type="file" id="bgFile" accept="image/*" onchange="uploadBackground(event)">
-      </div>
-      <div>
-        <label for="blur">背景模糊：<span id="blurValue">12</span> px</label>
-        <input type="range" id="blur" min="0" max="30" value="12" oninput="updateBlur()">
-      </div>
-      <div>
-        <label for="opacity">面板透明度：<span id="opacityValue">82</span>%</label>
-        <input type="range" id="opacity" min="30" max="100" value="82" oninput="updateOpacity()">
+        <label for="opacityRange">面板透明度：<span id="opacityLabel">88</span>%</label>
+        <input id="opacityRange" type="range" min="30" max="100" value="88" oninput="setOpacity()">
       </div>
     </div>
-    <div class="button-row">
-      <button class="primary" onclick="saveSettings()">儲存外觀設定</button>
-      <button class="secondary" onclick="resetSettings()">恢復預設</button>
+    <div class="row" style="margin-top:14px">
+      <button class="white" onclick="saveAppearance()">儲存外觀</button>
+      <button class="outline" onclick="resetAppearance()">恢復預設</button>
     </div>
-    <p class="small-note">背景圖片只保存在目前頁面的記憶體中；重新整理後需要重新選擇。</p>
   </section>
 </main>
 
-<footer>LyricSync · Made for music lovers</footer>
+<footer>LYRICSYNC · A QUIET SPACE FOR MUSIC</footer>
 
 <script>
 let player = null;
 let playerReady = false;
-let lyricsData = [];
+let pendingVideoId = null;
+let syncInterval = null;
+let lines = [];
+let selectedIndex = -1;
 let activeIndex = -1;
-let syncTimer = null;
-let backgroundObjectUrl = null;
+let backgroundURL = null;
 
 const $ = id => document.getElementById(id);
+const STORAGE_KEY = "lyricsync-project-v2";
+const APPEARANCE_KEY = "lyricsync-appearance-v2";
 
-function getVideoId(input) {
+function parseVideoId(value) {
   try {
-    const url = new URL(input.trim());
-    const host = url.hostname.replace(/^www\./, "");
-    if (host === "youtu.be") return url.pathname.split("/")[1] || null;
-    if (host.endsWith("youtube.com") || host === "youtube-nocookie.com") {
-      if (url.searchParams.get("v")) return url.searchParams.get("v");
-      const parts = url.pathname.split("/").filter(Boolean);
-      if (["embed", "shorts", "live"].includes(parts[0])) return parts[1] || null;
+    const u = new URL(value.trim());
+    const host = u.hostname.replace(/^www\./, "");
+    if (host === "youtu.be") return u.pathname.split("/")[1] || null;
+    if (host.endsWith("youtube.com")) {
+      if (u.searchParams.get("v")) return u.searchParams.get("v");
+      const parts = u.pathname.split("/").filter(Boolean);
+      if (["embed","shorts","live"].includes(parts[0])) return parts[1] || null;
     }
-  } catch (e) {}
+  } catch(e) {}
   return null;
 }
 
 function loadVideo() {
-  const id = getVideoId($("videoUrl").value);
+  const id = parseVideoId($("videoUrl").value);
   if (!id) {
-    $("playerStatus").textContent = "網址格式不正確，請貼上有效的 YouTube 影片網址。";
+    $("playerStatus").textContent = "網址格式錯誤，請檢查 YouTube 網址。";
     return;
   }
-
+  pendingVideoId = id;
   $("placeholder").style.display = "none";
-  $("playerStatus").textContent = "正在載入 YouTube 播放器……";
 
-  if (player && typeof player.loadVideoById === "function") {
+  if (player && playerReady) {
     player.loadVideoById(id);
-    return;
+    $("playerStatus").textContent = "正在載入新影片……";
+  } else if (window.YT && window.YT.Player) {
+    createPlayer(id);
+  } else {
+    $("playerStatus").textContent = "YouTube 播放器載入中……請稍候。";
+    loadYouTubeAPI();
   }
-
-  createPlayer(id);
 }
 
-function createPlayer(id) {
-  if (!window.YT || !YT.Player) {
-    $("playerStatus").textContent = "YouTube 播放器載入中，請稍候再按一次。";
+function loadYouTubeAPI() {
+  if (window.YT && window.YT.Player) {
+    if (pendingVideoId) createPlayer(pendingVideoId);
     return;
   }
+  if (document.getElementById("youtube-api-script")) return;
+  const s = document.createElement("script");
+  s.id = "youtube-api-script";
+  s.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(s);
+}
 
-  player = new YT.Player("playerWrap", {
+window.onYouTubeIframeAPIReady = function() {
+  if (pendingVideoId) createPlayer(pendingVideoId);
+};
+
+function createPlayer(id) {
+  if (!window.YT || !YT.Player) return;
+  if (player) {
+    try { player.destroy(); } catch(e) {}
+    player = null;
+    playerReady = false;
+  }
+
+  $("playerBox").innerHTML = '<div id="ytPlayer"></div>';
+  player = new YT.Player("ytPlayer", {
+    width: "100%",
+    height: "100%",
     videoId: id,
     playerVars: {
       playsinline: 1,
@@ -410,118 +514,152 @@ function createPlayer(id) {
       enablejsapi: 1
     },
     events: {
-      onReady: () => {
+      onReady: function() {
         playerReady = true;
-        $("playerStatus").textContent = "MV 已載入。播放影片後，歌詞會依照時間同步。";
+        $("playerStatus").textContent = "影片已載入。播放 MV 即可開始同步。";
       },
-      onStateChange: event => {
+      onStateChange: function(event) {
         if (event.data === YT.PlayerState.PLAYING) {
           startSync();
-          $("playerStatus").textContent = "正在播放 · 歌詞同步中";
+          $("playerStatus").textContent = "正在播放 · 同步中";
         } else {
           stopSync();
           if (event.data === YT.PlayerState.PAUSED) {
+            syncNow();
             $("playerStatus").textContent = "已暫停";
-          } else if (event.data === YT.PlayerState.ENDED) {
-            $("playerStatus").textContent = "影片播放完畢";
+          }
+          if (event.data === YT.PlayerState.ENDED) {
+            syncNow();
+            $("playerStatus").textContent = "播放完畢";
           }
         }
       },
-      onError: event => {
+      onError: function(event) {
         $("playerStatus").textContent =
-          "影片無法嵌入播放（錯誤代碼 " + event.data + "）。可能是影片擁有者禁止嵌入。";
+          "無法播放此影片（錯誤 " + event.data +
+          "）。影片可能禁止嵌入，請嘗試其他影片。";
       }
     }
   });
 }
 
-function loadYouTubeAPI() {
-  if (window.YT && window.YT.Player) return;
-  window.onYouTubeIframeAPIReady = function() {
-    $("playerStatus").textContent = "YouTube 播放器已準備好，請載入 MV。";
-  };
-  const script = document.createElement("script");
-  script.src = "https://www.youtube.com/iframe_api";
-  document.head.appendChild(script);
-}
-
 function parseLRC(text) {
-  const lines = text.replace(/\r/g, "").split("\n");
   const result = [];
-  const regex = /\[(\d{1,2}):(\d{2})(?:\.(\d{1,3}))?\]/g;
+  const regex = /\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\]/g;
 
-  for (const line of lines) {
+  text.replace(/\r/g,"").split("\n").forEach(line => {
     const matches = [...line.matchAll(regex)];
-    const content = line.replace(regex, "").trim();
-    if (!content) continue;
+    const content = line.replace(regex,"").trim();
+    if (!content || !matches.length) return;
 
-    for (const match of matches) {
-      const fraction = match[3] || "0";
-      const seconds = Number(match[1]) * 60 +
-        Number(match[2]) + Number(("0." + fraction));
-      result.push({ time: seconds, original: content, translation: "" });
-    }
-  }
-
-  return result.sort((a,b) => a.time - b.time);
+    matches.forEach(m => {
+      let fraction = m[3] || "0";
+      let decimal = Number("0." + fraction);
+      result.push({
+        time: Number(m[1])*60 + Number(m[2]) + decimal,
+        original: content,
+        translation: ""
+      });
+    });
+  });
+  return result.sort((a,b) => a.time-b.time);
 }
 
-function plainLyrics(text) {
-  return text.replace(/\r/g, "").split("\n")
-    .map(line => line.trim())
+function parsePlain(text) {
+  return text.replace(/\r/g,"").split("\n")
+    .map(x => x.trim())
     .filter(Boolean)
-    .map(line => ({ time: null, original: line, translation: "" }));
+    .map(x => ({
+      time: null,
+      original: x,
+      translation: ""
+    }));
 }
 
-function readLrc(event) {
+function readLRC(event) {
   const file = event.target.files[0];
   if (!file) return;
   const reader = new FileReader();
   reader.onload = () => {
-    $("originalLyrics").value = reader.result;
-    loadLyrics();
+    $("originalInput").value = reader.result;
+    importLyrics();
   };
   reader.readAsText(file, "UTF-8");
+  event.target.value = "";
 }
 
-function loadLyrics() {
-  const originalText = $("originalLyrics").value.trim();
-  if (!originalText) {
-    alert("請先輸入原文歌詞或上傳 LRC 檔案。");
+function importLyrics() {
+  const text = $("originalInput").value.trim();
+  if (!text) {
+    alert("請先輸入原文歌詞。");
     return;
   }
 
-  const parsed = parseLRC(originalText);
-  lyricsData = parsed.length ? parsed : plainLyrics(originalText);
+  const parsed = parseLRC(text);
+  lines = parsed.length ? parsed : parsePlain(text);
+  applyTranslationText(false);
+  selectedIndex = lines.length ? 0 : -1;
+  activeIndex = -1;
+  renderAll();
 
-  const translations = $("translatedLyrics").value
-    .replace(/\r/g, "").split("\n");
+  const timed = lines.filter(x => x.time !== null).length;
+  $("editorStatus").textContent =
+    "已載入 " + lines.length + " 行；其中 " + timed + " 行已有時間戳。";
+  saveProject(false);
+}
 
-  lyricsData.forEach((line, index) => {
+function applyTranslationText(showMessage = true) {
+  const translations = $("translationInput").value
+    .replace(/\r/g,"").split("\n");
+
+  lines.forEach((line,index) => {
     line.translation = (translations[index] || "").trim();
   });
 
-  activeIndex = -1;
-  renderLyrics();
+  renderAll();
+  if (showMessage) {
+    $("editorStatus").textContent = "翻譯已更新。請確認每行翻譯都與原文對應。";
+  }
+  saveProject(false);
+}
 
-  const timed = lyricsData.every(line => line.time !== null);
-  $("syncStatus").textContent = timed
-    ? "已載入 " + lyricsData.length + " 句有時間戳歌詞，可以同步播放。"
-    : "已載入 " + lyricsData.length + " 句歌詞，但沒有時間戳，無法自動同步。請使用 LRC 格式。";
+function applyTranslations() {
+  if (!lines.length) {
+    importLyrics();
+    return;
+  }
+  applyTranslationText(true);
+}
+
+function openTranslate() {
+  const text = $("originalInput").value.trim();
+  if (!text) {
+    alert("請先輸入原文歌詞。");
+    return;
+  }
+  const cleaned = text.replace(/\[\d{1,2}:\d{2}(?:[.:]\d{1,3})?\]/g,"");
+  const url = "https://translate.google.com/?sl=auto&tl=zh-TW&text=" +
+    encodeURIComponent(cleaned) + "&op=translate";
+  window.open(url,"_blank","noopener");
+}
+
+function renderAll() {
+  renderLyrics();
+  renderEditor();
 }
 
 function renderLyrics() {
-  const container = $("lyrics");
-  container.innerHTML = "";
+  const root = $("lyricsDisplay");
+  root.innerHTML = "";
 
-  if (!lyricsData.length) {
-    container.innerHTML = '<div class="empty">尚未載入歌詞</div>';
+  if (!lines.length) {
+    root.innerHTML = '<div class="empty">尚未載入歌詞。</div>';
     return;
   }
 
-  lyricsData.forEach((line, index) => {
+  lines.forEach((line,index) => {
     const item = document.createElement("div");
-    item.className = "lyric-line";
+    item.className = "lyric" + (index === activeIndex ? " active" : "");
     item.dataset.index = index;
 
     const original = document.createElement("span");
@@ -531,190 +669,337 @@ function renderLyrics() {
     const translation = document.createElement("span");
     translation.className = "translation";
     translation.textContent = line.translation || " ";
-    
-    item.append(original, translation);
 
-    if (line.time !== null) {
-      item.title = "點擊跳到 " + formatTime(line.time);
-      item.addEventListener("click", () => seekTo(line.time));
-    } else {
-      item.title = "此句沒有時間戳";
-    }
-    container.appendChild(item);
+    item.append(original,translation);
+    item.addEventListener("click",() => {
+      selectedIndex = index;
+      renderEditor();
+      if (line.time !== null) seekTo(line.time);
+      else $("editorStatus").textContent =
+        "這一行尚未設定時間，請播放到該句並記錄時間。";
+    });
+    root.appendChild(item);
   });
 }
 
-function formatTime(seconds) {
-  const min = Math.floor(seconds / 60);
-  const sec = (seconds % 60).toFixed(1).padStart(4, "0");
-  return String(min).padStart(2, "0") + ":" + sec;
-}
+function renderEditor() {
+  const root = $("editorList");
+  root.innerHTML = "";
 
-function updateActiveLine(index) {
-  if (index === activeIndex) return;
-  activeIndex = index;
+  $("selectedLabel").textContent = selectedIndex >= 0
+    ? "已選取第 " + (selectedIndex+1) + " 行"
+    : "尚未選取歌詞";
 
-  document.querySelectorAll(".lyric-line").forEach((el, i) => {
-    el.classList.toggle("active", i === index);
-    el.classList.toggle("near", index >= 0 && Math.abs(i - index) === 1);
+  lines.forEach((line,index) => {
+    const row = document.createElement("div");
+    row.className = "edit-row" + (index === selectedIndex ? " selected" : "");
+
+    const number = document.createElement("div");
+    number.className = "line-num";
+    number.textContent = index+1;
+
+    const original = document.createElement("input");
+    original.value = line.original;
+    original.setAttribute("aria-label","原文第 "+(index+1)+" 行");
+    original.placeholder = "原文";
+    original.addEventListener("input",() => {
+      line.original = original.value;
+      updateVisibleLyric(index);
+      saveProject(false);
+    });
+
+    const translation = document.createElement("input");
+    translation.value = line.translation;
+    translation.setAttribute("aria-label","翻譯第 "+(index+1)+" 行");
+    translation.placeholder = "繁體中文翻譯";
+    translation.addEventListener("input",() => {
+      line.translation = translation.value;
+      updateVisibleLyric(index);
+      saveProject(false);
+    });
+
+    const timeBox = document.createElement("div");
+    timeBox.className = "time-actions";
+
+    const timeInput = document.createElement("input");
+    timeInput.type = "number";
+    timeInput.min = "0";
+    timeInput.step = "0.01";
+    timeInput.placeholder = "秒數";
+    timeInput.value = line.time === null ? "" : line.time.toFixed(2);
+    timeInput.title = "輸入此句開始的秒數";
+    timeInput.addEventListener("change",() => {
+      line.time = timeInput.value === "" ? null : Math.max(0,Number(timeInput.value));
+      sortLinesIfNeeded();
+      renderAll();
+      saveProject(false);
+    });
+
+    const record = document.createElement("button");
+    record.textContent = "記錄目前時間";
+    record.addEventListener("click",() => {
+      selectedIndex = index;
+      recordTime(index);
+    });
+
+    const remove = document.createElement("button");
+    remove.className = "red";
+    remove.textContent = "刪除";
+    remove.addEventListener("click",() => {
+      if (!confirm("刪除第 "+(index+1)+" 行歌詞？")) return;
+      lines.splice(index,1);
+      if (selectedIndex >= lines.length) selectedIndex = lines.length-1;
+      activeIndex = -1;
+      renderAll();
+      syncNow();
+      saveProject(false);
+    });
+
+    timeBox.append(timeInput,record,remove);
+    row.append(number,original,translation,timeBox);
+    root.appendChild(row);
   });
+}
 
-  if (index >= 0) {
-    const active = document.querySelector('.lyric-line[data-index="' + index + '"]');
-    if (active) active.scrollIntoView({ behavior: "smooth", block: "center" });
-    $("syncStatus").textContent =
-      "目前歌詞：" + (index + 1) + " / " + lyricsData.length;
+function updateVisibleLyric(index) {
+  const item = document.querySelector('.lyric[data-index="'+index+'"]');
+  if (!item) return;
+  item.querySelector(".original").textContent = lines[index].original;
+  item.querySelector(".translation").textContent = lines[index].translation || " ";
+}
+
+function addLine() {
+  lines.push({time:null,original:"",translation:""});
+  selectedIndex = lines.length-1;
+  renderAll();
+  const inputs = $("editorList").querySelectorAll(".edit-row input");
+  if (inputs.length) inputs[inputs.length-3].focus();
+  saveProject(false);
+}
+
+function recordSelected() {
+  if (selectedIndex < 0) {
+    alert("請先選取一行歌詞。");
+    return;
   }
+  recordTime(selectedIndex);
 }
 
-function syncLyrics() {
-  if (!playerReady || !player || !lyricsData.length) return;
-  if (lyricsData.some(line => line.time === null)) return;
-
-  const now = player.getCurrentTime();
-  let found = -1;
-
-  for (let i = 0; i < lyricsData.length; i++) {
-    if (lyricsData[i].time <= now) found = i;
-    else break;
-  }
-
-  updateActiveLine(found);
-}
-
-function startSync() {
-  stopSync();
-  syncTimer = setInterval(syncLyrics, 150);
-}
-function stopSync() {
-  if (syncTimer) clearInterval(syncTimer);
-  syncTimer = null;
-}
-
-function seekTo(seconds) {
+function recordTime(index) {
   if (!playerReady || !player) {
     alert("請先載入 YouTube MV。");
     return;
   }
-  player.seekTo(seconds, true);
-  player.playVideo();
+  const time = player.getCurrentTime();
+  lines[index].time = Number(time.toFixed(2));
+  selectedIndex = index;
+  sortLinesIfNeeded();
+  renderAll();
+  syncNow();
+  $("editorStatus").textContent =
+    "已記錄第 " + (index+1) + " 行時間：" + formatTime(time);
+  saveProject(false);
 }
 
-function openTranslator() {
-  const text = $("originalLyrics").value.trim();
-  if (!text) {
-    alert("請先貼上原文歌詞。");
+function sortLinesIfNeeded() {
+  // 依時間排序；尚未校準的歌詞排在已校準歌詞之後。
+  lines.sort((a,b) => {
+    if (a.time === null && b.time === null) return 0;
+    if (a.time === null) return 1;
+    if (b.time === null) return -1;
+    return a.time-b.time;
+  });
+  activeIndex = -1;
+}
+
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds)) return "00:00.00";
+  const m = Math.floor(seconds/60);
+  const s = (seconds%60).toFixed(2).padStart(5,"0");
+  return String(m).padStart(2,"0")+":"+s;
+}
+
+function seekTo(seconds) {
+  if (!playerReady || !player) {
+    $("editorStatus").textContent = "請先載入 MV。";
     return;
   }
-
-  const cleaned = text.replace(/\[\d{1,2}:\d{2}(?:\.\d{1,3})?\]/g, "");
-  const url = "https://translate.google.com/?sl=auto&tl=zh-TW&text=" +
-    encodeURIComponent(cleaned) + "&op=translate";
-  window.open(url, "_blank", "noopener");
+  player.seekTo(seconds,true);
+  player.playVideo();
+  syncNow();
 }
 
-function clearLyrics() {
-  if (!confirm("確定清除目前歌詞？")) return;
-  $("originalLyrics").value = "";
-  $("translatedLyrics").value = "";
-  lyricsData = [];
-  activeIndex = -1;
-  $("lyrics").innerHTML =
-    '<div class="empty">尚未載入歌詞</div>';
-  $("syncStatus").textContent = "等待歌詞載入";
+function findActiveIndex(time) {
+  let found = -1;
+  // 只以有時間戳的歌詞判斷目前行。
+  for (let i=0;i<lines.length;i++) {
+    if (lines[i].time !== null && lines[i].time <= time) found = i;
+  }
+  return found;
 }
 
-function updateBackground() {
-  const mode = $("bgMode").value;
-  const c1 = $("bgColor").value;
-  const c2 = $("bgColor2").value;
-  const bg = $("background");
+function syncNow() {
+  if (!playerReady || !player) return;
+  const time = player.getCurrentTime();
+  $("nowTime").textContent = formatTime(time);
 
-  if (mode === "purple") {
-    bg.style.background =
-      "radial-gradient(circle at 20% 10%, #503477, #171021 55%, #09070e)";
-  } else if (mode === "gradient") {
-    bg.style.background = "linear-gradient(135deg, " + c1 + ", " + c2 + ")";
-  } else {
-    bg.style.background = "#100b19";
+  const index = findActiveIndex(time);
+  if (index !== activeIndex) {
+    activeIndex = index;
+    document.querySelectorAll(".lyric").forEach((el,i) => {
+      el.classList.toggle("active",i===index);
+    });
+    if (index >= 0) {
+      const active = document.querySelector('.lyric[data-index="'+index+'"]');
+      if (active) active.scrollIntoView({behavior:"smooth",block:"center"});
+      $("syncStatus").textContent =
+        "同步中 · 第 "+(index+1)+" 行 / "+lines.length+" 行";
+    } else {
+      $("syncStatus").textContent = "目前時間尚未對應到第一句歌詞。";
+    }
   }
 }
 
-function uploadBackground(event) {
+function startSync() {
+  stopSync();
+  syncInterval = setInterval(syncNow,100);
+}
+function stopSync() {
+  if (syncInterval) clearInterval(syncInterval);
+  syncInterval = null;
+}
+
+function clearAllLyrics() {
+  if (!confirm("確定清除目前所有歌詞與時間？")) return;
+  lines = [];
+  selectedIndex = -1;
+  activeIndex = -1;
+  $("originalInput").value = "";
+  $("translationInput").value = "";
+  renderAll();
+  $("syncStatus").textContent = "歌詞已清除";
+  saveProject(false);
+}
+
+function saveProject(showMessage = true) {
+  const data = {
+    videoUrl: $("videoUrl").value,
+    originalInput: $("originalInput").value,
+    translationInput: $("translationInput").value,
+    lines: lines,
+    selectedIndex: selectedIndex
+  };
+  try {
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+    if (showMessage) $("editorStatus").textContent = "專案已儲存到這台裝置的瀏覽器。";
+  } catch(e) {
+    $("editorStatus").textContent = "儲存失敗，可能是瀏覽器儲存空間不足。";
+  }
+}
+
+function restoreProject() {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
+    if (!data) return;
+    $("videoUrl").value = data.videoUrl || "";
+    $("originalInput").value = data.originalInput || "";
+    $("translationInput").value = data.translationInput || "";
+    if (Array.isArray(data.lines)) lines = data.lines;
+    selectedIndex = Number.isInteger(data.selectedIndex) ? data.selectedIndex : -1;
+    renderAll();
+    if (lines.length) $("syncStatus").textContent = "已恢復上次儲存的歌詞專案。";
+  } catch(e) {}
+}
+
+function changeBackground() {
+  const mode = $("backgroundMode").value;
+  const bg = $("backdrop");
+  if (mode === "mono") {
+    bg.style.background =
+      "radial-gradient(ellipse at 20% 10%,#555,transparent 42%),linear-gradient(135deg,#111,#292929 55%,#080808)";
+    bg.style.backgroundImage = "";
+  } else if (mode === "black") {
+    bg.style.background = "#050505";
+    bg.style.backgroundImage = "";
+  } else if (mode === "gray") {
+    bg.style.background = "linear-gradient(135deg,#777,#333,#111)";
+    bg.style.backgroundImage = "";
+  } else if (mode === "photo" && backgroundURL) {
+    bg.style.background = "center/cover no-repeat";
+    bg.style.backgroundImage = 'url("'+backgroundURL+'")';
+  }
+}
+
+function setBackgroundImage(event) {
   const file = event.target.files[0];
   if (!file) return;
   if (!file.type.startsWith("image/")) {
     alert("請選擇圖片檔案。");
     return;
   }
-  if (file.size > 5 * 1024 * 1024) {
-    alert("圖片請小於 5MB。");
+  if (file.size > 5*1024*1024) {
+    alert("圖片大小請小於 5MB。");
     return;
   }
-  if (backgroundObjectUrl) URL.revokeObjectURL(backgroundObjectUrl);
-  backgroundObjectUrl = URL.createObjectURL(file);
-  $("backgroundImage").style.backgroundImage =
-    'url("' + backgroundObjectUrl + '")';
-  $("bgMode").value = "image";
-  updateBackground();
+  if (backgroundURL) URL.revokeObjectURL(backgroundURL);
+  backgroundURL = URL.createObjectURL(file);
+  $("backgroundMode").value = "photo";
+  changeBackground();
 }
 
-function updateBlur() {
-  const value = $("blur").value;
-  document.documentElement.style.setProperty("--blur", value + "px");
-  $("blurValue").textContent = value;
+function setBlur() {
+  const value = $("blurRange").value;
+  document.documentElement.style.setProperty("--blur",value+"px");
+  $("blurLabel").textContent = value;
 }
 
-function updateOpacity() {
-  const value = Number($("opacity").value) / 100;
+function setOpacity() {
+  const value = Number($("opacityRange").value)/100;
+  document.documentElement.style.setProperty("--opacity",value);
   document.documentElement.style.setProperty(
-    "--panel", "rgba(27, 20, 43, " + value + ")"
+    "--surface","rgba(35,35,35,"+value+")"
   );
-  $("opacityValue").textContent = $("opacity").value;
+  $("opacityLabel").textContent = $("opacityRange").value;
 }
 
-function saveSettings() {
-  const settings = {
-    bgMode: $("bgMode").value,
-    bgColor: $("bgColor").value,
-    bgColor2: $("bgColor2").value,
-    blur: $("blur").value,
-    opacity: $("opacity").value
+function saveAppearance() {
+  const data = {
+    mode:$("backgroundMode").value,
+    blur:$("blurRange").value,
+    opacity:$("opacityRange").value
   };
-  localStorage.setItem("lyricsync-settings", JSON.stringify(settings));
-  alert("外觀設定已儲存！");
+  localStorage.setItem(APPEARANCE_KEY,JSON.stringify(data));
+  $("editorStatus").textContent = "外觀設定已儲存。";
 }
 
-function loadSettings() {
+function restoreAppearance() {
   try {
-    const settings = JSON.parse(
-      localStorage.getItem("lyricsync-settings") || "{}"
-    );
-    if (settings.bgMode) $("bgMode").value = settings.bgMode;
-    if (settings.bgColor) $("bgColor").value = settings.bgColor;
-    if (settings.bgColor2) $("bgColor2").value = settings.bgColor2;
-    if (settings.blur) $("blur").value = settings.blur;
-    if (settings.opacity) $("opacity").value = settings.opacity;
-  } catch (e) {}
-  updateBackground();
-  updateBlur();
-  updateOpacity();
+    const data = JSON.parse(localStorage.getItem(APPEARANCE_KEY)||"null");
+    if (data) {
+      $("backgroundMode").value = data.mode || "mono";
+      $("blurRange").value = data.blur || 12;
+      $("opacityRange").value = data.opacity || 88;
+    }
+  } catch(e) {}
+  setBlur();
+  setOpacity();
+  changeBackground();
 }
 
-function resetSettings() {
-  $("bgMode").value = "purple";
-  $("bgColor").value = "#503477";
-  $("bgColor2").value = "#171021";
-  $("blur").value = 12;
-  $("opacity").value = 82;
-  $("backgroundImage").style.backgroundImage = "none";
-  if (backgroundObjectUrl) URL.revokeObjectURL(backgroundObjectUrl);
-  backgroundObjectUrl = null;
-  localStorage.removeItem("lyricsync-settings");
-  loadSettings();
+function resetAppearance() {
+  $("backgroundMode").value = "mono";
+  $("blurRange").value = 12;
+  $("opacityRange").value = 88;
+  if (backgroundURL) URL.revokeObjectURL(backgroundURL);
+  backgroundURL = null;
+  setBlur();
+  setOpacity();
+  changeBackground();
+  localStorage.removeItem(APPEARANCE_KEY);
 }
 
-loadSettings();
+restoreProject();
+restoreAppearance();
 loadYouTubeAPI();
 </script>
 </body>
