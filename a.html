@@ -3,85 +3,74 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Christmas Rush｜聖誕跑酷</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Rush 聖誕跑酷</title>
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;padding:18px;
+  margin:0;padding:16px;
   font-family:system-ui,"Noto Sans TC",sans-serif;
-  color:#26364a;background:linear-gradient(#b9e5ff,#f8fbff);
+  background:linear-gradient(#b9e7ff,#f5fbff);
+  color:#354b60;
   display:flex;justify-content:center
 }
-main{width:min(980px,100%)}
+main{width:min(950px,100%)}
 header{text-align:center;margin-bottom:14px}
-h1{margin:0;color:#c93449;font-size:clamp(26px,5vw,38px)}
-header p{margin:5px;color:#58718a}
+h1{margin:0;color:#d94b5d;font-size:34px}
+header p{margin:5px;color:#617d94}
 .panel{
-  background:#ffffffed;padding:14px;border-radius:20px;
-  box-shadow:0 10px 30px #426b8a30
+  background:#ffffffed;border-radius:22px;
+  padding:14px;box-shadow:0 8px 25px #557d9830
 }
-.top{
-  display:flex;justify-content:space-between;align-items:center;
-  flex-wrap:wrap;gap:12px;margin-bottom:12px
-}
-.stats{display:flex;gap:8px;flex-wrap:wrap}
-.stat{background:#eaf4ff;padding:8px 12px;border-radius:12px;font-weight:700}
-.stat span{color:#d13e50}
-.pickers{display:flex;gap:8px;flex-wrap:wrap}
-label{font-size:13px;font-weight:700}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.stats,.pickers{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stat{background:#eaf5ff;border-radius:12px;padding:8px 12px;font-weight:bold}
+.stat span{color:#d94b5d}
 select,button{
   border:0;border-radius:12px;padding:10px 12px;
-  font-weight:700;cursor:pointer;font-size:14px
+  font-size:14px;font-weight:bold;cursor:pointer
 }
-select{background:#eaf4ff;color:#26364a}
-button{background:#e94b59;color:white;box-shadow:0 3px #b92d40}
+select{background:#eaf5ff;color:#354b60}
+button{background:#e94c5e;color:white;box-shadow:0 3px #b93246}
 button:active{transform:translateY(2px);box-shadow:none}
-button:disabled{opacity:.5;cursor:not-allowed}
-.stage{position:relative;overflow:hidden;border-radius:16px;background:#b8e5ff}
-canvas{width:100%;display:block;touch-action:none}
+button:disabled{opacity:.45}
+.stage{position:relative;overflow:hidden;border-radius:17px;background:#c9edff}
+canvas{display:block;width:100%;touch-action:none}
 .overlay{
-  position:absolute;inset:0;background:#172c4277;
+  position:absolute;inset:0;background:#36536b66;
   display:grid;place-items:center;padding:15px
 }
 .dialog{
-  background:#fff9ef;border:3px solid white;border-radius:22px;
-  padding:22px;text-align:center;max-width:430px;width:100%;
-  box-shadow:0 12px 30px #172c4240
+  width:min(400px,100%);background:#fffaf0;
+  border:3px solid white;border-radius:23px;
+  padding:22px;text-align:center
 }
-.dialog h2{color:#c93449;margin:8px 0}
+.dialog h2{color:#d94b5d;margin:8px 0}
 .dialog p{line-height:1.7}
 .big{font-size:48px}
 .hidden{display:none!important}
-.controls{
-  display:flex;gap:8px;justify-content:center;
-  margin:12px 0;flex-wrap:wrap
-}
-.controls button{background:#527c9d;box-shadow:0 3px #34536c}
-.controls .pause{background:#d28a35;box-shadow:0 3px #986020}
-.hint{text-align:center;font-size:12px;color:#607187;line-height:1.8}
-.rules{
-  margin-top:15px;padding:15px;
-  background:linear-gradient(135deg,#fff8ed,#edf7ff);
-  border-radius:15px
-}
-.rules h2{color:#c93449;margin:0 0 12px}
-.rule-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.rule{background:white;border-radius:12px;padding:11px;border:1px solid #e7edf2}
-.rule b{display:block;margin-bottom:4px}
-.rule small{color:#667487;line-height:1.5}
+.controls{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.controls button{background:#668ba7;box-shadow:0 3px #45667e}
+.controls .pause{background:#d49a45;box-shadow:0 3px #a4742e}
+.hint{text-align:center;font-size:12px;line-height:1.8;color:#70869a}
+.rules{margin-top:14px;padding:14px;background:#f1f8ff;border-radius:15px}
+.rules h2{margin:0 0 10px;color:#d94b5d;font-size:19px}
+.rule-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rule{background:white;border-radius:12px;padding:10px}
+.rule b{display:block;margin-bottom:3px}
+.rule small{color:#70869a}
 @media(max-width:600px){
-  body{padding:8px}.panel{padding:9px}
-  .rule-grid{grid-template-columns:1fr}
-  .controls button{flex:1}
+ body{padding:7px}.panel{padding:9px}
+ .rule-grid{grid-template-columns:1fr}
+ .controls button{flex:1}
 }
 </style>
 </head>
 <body>
 <main>
 <header>
-  <h1>🎄 Christmas Rush</h1>
-  <p>聖誕極速跑酷・穿越世界城市，收集聖誕禮物！</p>
+<h1>🎄 Christmas Rush 🎄</h1>
+<p>在雪國聖誕小鎮展開跑酷冒險！</p>
 </header>
 
 <div class="panel">
@@ -97,18 +86,18 @@ canvas{width:100%;display:block;touch-action:none}
           <option value="santa">🎅 聖誕老人</option>
           <option value="snowman">☃️ 雪人</option>
           <option value="reindeer">🦌 麋鹿</option>
-          <option value="elf">🧝 聖誕精靈</option>
+          <option value="elf">🧝 精靈</option>
         </select>
       </label>
-      <label>城市
+      <label>場景
         <select id="city">
-          <option value="london">🇬🇧 倫敦 London</option>
-          <option value="paris">🇫🇷 巴黎 Paris</option>
-          <option value="helsinki">🇫🇮 赫爾辛基 Helsinki</option>
-          <option value="newyork">🇺🇸 紐約 New York</option>
-          <option value="kaohsiung">🇹🇼 高雄 Kaohsiung</option>
-          <option value="sydney">🇦🇺 雪梨 Sydney</option>
-          <option value="tokyo">🇯🇵 東京 Tokyo</option>
+          <option value="london">🇬🇧 倫敦</option>
+          <option value="paris">🇫🇷 巴黎</option>
+          <option value="helsinki">🇫🇮 赫爾辛基</option>
+          <option value="newyork">🇺🇸 紐約</option>
+          <option value="kaohsiung">🇹🇼 高雄</option>
+          <option value="sydney">🇦🇺 雪梨</option>
+          <option value="tokyo">🇯🇵 東京</option>
         </select>
       </label>
     </div>
@@ -118,9 +107,9 @@ canvas{width:100%;display:block;touch-action:none}
     <canvas id="game" width="900" height="540"></canvas>
     <div class="overlay" id="overlay">
       <div class="dialog">
-        <div class="big">🎅🎄🎁</div>
+        <div class="big">🎅🎄☃️</div>
         <h2 id="dialogTitle">聖誕跑酷大冒險！</h2>
-        <p id="dialogText">準備好出發了嗎？<br>選擇喜歡的角色和城市，閃避障礙物並收集禮物！</p>
+        <p id="dialogText">選擇角色和城市，準備好就出發吧！</p>
         <button id="startBtn">開始遊戲</button>
       </div>
     </div>
@@ -132,239 +121,234 @@ canvas{width:100%;display:block;touch-action:none}
     <button class="pause" id="pauseBtn" disabled>⏸ 暫停</button>
     <button data-act="right">右移 ➡</button>
   </div>
-
   <div class="hint">
-    鍵盤：← → 移動・↑ 或空白鍵跳躍・P 暫停／繼續<br>
-    手機：使用下方按鈕，或在遊戲畫面左右／向上滑動
+    鍵盤 ← → 移動、↑ 或空白鍵跳躍、P 暫停<br>
+    手機可以使用按鈕，或在畫面上左右／向上滑動
   </div>
 
   <section class="rules">
-    <h2>📜 遊戲規則</h2>
+    <h2>🎁 遊戲小提醒</h2>
     <div class="rule-grid">
-      <div class="rule"><b>🏃 左右移動</b><small>使用方向鍵或按鈕，在三條跑道之間切換。</small></div>
-      <div class="rule"><b>⬆️ 跳躍</b><small>跳過花叢等低矮障礙物。</small></div>
-      <div class="rule"><b>🎁 收集禮物</b><small>跑過禮物所在的跑道即可收集。</small></div>
-      <div class="rule"><b>⏸ 暫停遊戲</b><small>按暫停鍵或鍵盤 P，遊戲會停在目前畫面。</small></div>
+      <div class="rule"><b>⬅️➡️ 左右移動</b><small>切換三條跑道，避開障礙物。</small></div>
+      <div class="rule"><b>⬆️ 跳躍</b><small>跳過低矮的花叢障礙物。</small></div>
+      <div class="rule"><b>🎁 收集禮物</b><small>經過禮物所在位置就能收集。</small></div>
+      <div class="rule"><b>⏸ 暫停</b><small>可以暫停，之後從原本進度繼續。</small></div>
     </div>
   </section>
 </div>
 </main>
 
 <script>
-const $ = id => document.getElementById(id);
-const canvas = $("game");
-const ctx = canvas.getContext("2d");
+const $=id=>document.getElementById(id);
+const canvas=$("game"),ctx=canvas.getContext("2d");
+const W=900,H=540;
+const laneX=[W*.37,W*.5,W*.63];
 
 let running=false,paused=false,last=0;
 let lane=1,jump=0,distance=0,gifts=0;
-let speed=0.9,spawnTimer=0,objects=[];
-let sceneryOffset=0;
+let speed=.45,spawnTimer=0,objects=[];
+let snow=[],sceneryOffset=0;
+
 let best=Number(localStorage.getItem("christmasBest")||0);
 $("best").textContent=best;
 
-const W=canvas.width,H=canvas.height;
-const laneX=[W*.37,W*.5,W*.63];
+for(let i=0;i<90;i++){
+  snow.push({x:Math.random()*W,y:Math.random()*H,
+    r:1+Math.random()*3,v:.3+Math.random()*.7});
+}
 
-function rand(a,b){return Math.random()*(b-a)+a}
-
-function roundedRect(x,y,w,h,r,color){
+function rr(x,y,w,h,r,color){
   ctx.fillStyle=color;
   ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();
 }
 
-function drawSky(){
-  const g=ctx.createLinearGradient(0,0,0,H);
-  g.addColorStop(0,"#83c9f2");
-  g.addColorStop(.65,"#e3f5ff");
-  g.addColorStop(1,"#ffffff");
-  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-
-  ctx.fillStyle="#ffffffaa";
-  for(let i=0;i<5;i++){
-    let x=(i*210+sceneryOffset*.12)%1050-80;
-    let y=65+(i%3)*35;
-    ctx.beginPath();
-    ctx.arc(x,y,24,0,Math.PI*2);
-    ctx.arc(x+25,y-9,30,0,Math.PI*2);
-    ctx.arc(x+55,y,22,0,Math.PI*2);
-    ctx.fill();
-  }
+function textEmoji(e,x,y,size){
+  ctx.font=size+"px serif";
+  ctx.textAlign="center";
+  ctx.fillText(e,x,y);
 }
 
-function drawBuilding(x,y,w,h,color){
-  ctx.fillStyle=color;ctx.fillRect(x,y,w,h);
+function drawSnow(){
+  ctx.fillStyle="#fff";
+  ctx.fillRect(0,0,W,H);
+  const g=ctx.createLinearGradient(0,0,0,300);
+  g.addColorStop(0,"#8ed1f4");
+  g.addColorStop(1,"#e7f7ff");
+  ctx.fillStyle=g;
+  ctx.fillRect(0,0,W,300);
+
+  // 月亮
+  ctx.fillStyle="#fff5c9";
+  ctx.beginPath();ctx.arc(735,75,32,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#c4e9fa";
+  ctx.beginPath();ctx.arc(749,65,29,0,Math.PI*2);ctx.fill();
+
+  // 遠方雪山
+  ctx.fillStyle="#a9d4e8";
+  ctx.beginPath();
+  ctx.moveTo(0,270);ctx.lineTo(100,115);ctx.lineTo(205,270);
+  ctx.lineTo(320,135);ctx.lineTo(450,270);
+  ctx.lineTo(580,130);ctx.lineTo(730,270);
+  ctx.lineTo(820,155);ctx.lineTo(900,270);
+  ctx.closePath();ctx.fill();
+
+  ctx.fillStyle="#fff";
+  ctx.beginPath();
+  ctx.moveTo(100,115);ctx.lineTo(72,158);ctx.lineTo(105,148);ctx.lineTo(132,165);
+  ctx.lineTo(100,115);ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(320,135);ctx.lineTo(290,180);ctx.lineTo(325,166);ctx.lineTo(350,190);
+  ctx.lineTo(320,135);ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(580,130);ctx.lineTo(550,177);ctx.lineTo(585,162);ctx.lineTo(615,190);
+  ctx.lineTo(580,130);ctx.fill();
+
+  // 遠方雪地
+  ctx.fillStyle="#f8fdff";
+  ctx.fillRect(0,255,W,285);
+}
+
+function drawHouse(x,y,color,roof){
+  ctx.fillStyle=color;
+  ctx.fillRect(x,y,78,70);
+  ctx.fillStyle=roof;
+  ctx.beginPath();
+  ctx.moveTo(x-9,y+4);ctx.lineTo(x+39,y-38);ctx.lineTo(x+88,y+4);
+  ctx.closePath();ctx.fill();
+
   ctx.fillStyle="#fff4c9";
-  for(let yy=y+12;yy<y+h-8;yy+=22){
-    for(let xx=x+9;xx<x+w-6;xx+=19)ctx.fillRect(xx,yy,8,10);
+  ctx.fillRect(x+12,y+18,17,20);
+  ctx.fillRect(x+49,y+18,17,20);
+  ctx.fillStyle="#9b694b";
+  ctx.fillRect(x+31,y+42,18,28);
+  ctx.fillStyle="#fff";
+  ctx.fillRect(x+8,y+2,62,6);
+}
+
+function drawPine(x,y,s=1){
+  ctx.fillStyle="#76533c";
+  ctx.fillRect(x-5*s,y-18*s,10*s,22*s);
+  ctx.fillStyle="#21734e";
+  for(let i=0;i<3;i++){
+    ctx.beginPath();
+    ctx.moveTo(x,y-75*s+i*22*s);
+    ctx.lineTo(x-28*s+i*5*s,y-28*s+i*20*s);
+    ctx.lineTo(x+28*s-i*5*s,y-28*s+i*20*s);
+    ctx.closePath();ctx.fill();
   }
+  textEmoji("⭐",x,y-74*s,14*s);
+  ctx.fillStyle="#f5d76a";
+  ctx.beginPath();ctx.arc(x-12*s,y-35*s,3*s,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(x+12*s,y-18*s,3*s,0,Math.PI*2);ctx.fill();
 }
 
 function drawLandmark(){
   const city=$("city").value;
-  const base=300;
-  const shift=(sceneryOffset*.18)%150;
-
-  for(let i=0;i<8;i++){
-    let x=i*135-shift-40;
-    let h=75+(i%4)*25;
-    drawBuilding(x,base-h,90,h,["#9bb8c5","#a7bdc7","#8daab9"][i%3]);
-  }
-
-  if(city==="london"){
-    ctx.fillStyle="#d9bd86";
-    ctx.fillRect(105,105,80,195);
-    ctx.fillRect(95,92,100,18);
-    ctx.beginPath();ctx.moveTo(105,92);ctx.lineTo(145,38);ctx.lineTo(185,92);ctx.fill();
-    ctx.fillStyle="#fff1c7";
-    ctx.beginPath();ctx.arc(145,145,23,0,Math.PI*2);ctx.fill();
-    ctx.strokeStyle="#765d43";ctx.lineWidth=3;
-    ctx.beginPath();ctx.arc(145,145,19,0,Math.PI*2);ctx.stroke();
-    ctx.beginPath();ctx.moveTo(145,145);ctx.lineTo(145,131);ctx.moveTo(145,145);ctx.lineTo(157,150);ctx.stroke();
-    ctx.fillStyle="#d9bd86";ctx.fillRect(122,180,46,120);
-  }
-
-  if(city==="paris"){
-    ctx.strokeStyle="#596b77";ctx.lineWidth=9;
-    ctx.beginPath();
-    ctx.moveTo(145,70);ctx.lineTo(85,300);
-    ctx.moveTo(145,70);ctx.lineTo(205,300);
-    ctx.moveTo(105,220);ctx.lineTo(185,220);
-    ctx.moveTo(120,160);ctx.lineTo(170,160);
-    ctx.moveTo(85,300);ctx.lineTo(205,300);
-    ctx.stroke();
-    ctx.fillStyle="#596b77";
-    ctx.fillRect(112,153,66,8);ctx.fillRect(98,215,94,9);ctx.fillRect(75,294,140,9);
-  }
-
   if(city==="helsinki"){
-    ctx.fillStyle="#f5f4e9";
-    ctx.fillRect(85,170,170,130);
-    ctx.fillRect(105,145,130,28);
-    for(let i=0;i<5;i++)ctx.fillRect(105+i*30,185,15,80);
-    ctx.fillStyle="#4d8c9b";
-    ctx.beginPath();ctx.ellipse(170,145,27,32,0,Math.PI,Math.PI*2);ctx.fill();
-    ctx.fillRect(165,108,10,15);
-    ctx.fillStyle="#e9e8dc";ctx.fillRect(160,95,20,8);
-    ctx.fillStyle="#d5e9f4";ctx.fillRect(80,295,180,7);
-    ctx.fillStyle="#d7e4e8";ctx.fillRect(285,230,75,70);
-    ctx.fillStyle="#8aa7b3";
-    ctx.beginPath();ctx.moveTo(275,230);ctx.lineTo(322,190);ctx.lineTo(370,230);ctx.fill();
-  }
-
-  if(city==="newyork"){
-    drawBuilding(90,95,75,205,"#647f91");
-    drawBuilding(180,55,85,245,"#526e83");
-    drawBuilding(280,125,70,175,"#7895a5");
-    ctx.fillStyle="#77a99e";ctx.fillRect(390,180,12,110);
-    ctx.beginPath();ctx.arc(396,170,17,0,Math.PI*2);ctx.fill();
-    ctx.beginPath();ctx.moveTo(379,160);ctx.lineTo(396,115);ctx.lineTo(413,160);ctx.fill();
-  }
-
-  if(city==="kaohsiung"){
-    // 高雄 85 大樓
-    ctx.fillStyle="#8caebc";
-    ctx.fillRect(105,135,155,165);
-    ctx.fillRect(130,95,105,40);
-    ctx.fillStyle="#d8edf3";
+    rr(95,200,105,85,5,"#f3f0df");
+    ctx.fillStyle="#e4e1d2";
+    ctx.beginPath();ctx.moveTo(85,202);ctx.lineTo(148,140);ctx.lineTo(210,202);ctx.fill();
+    ctx.fillStyle="#78a8b5";
+    ctx.beginPath();ctx.arc(148,195,19,Math.PI,0);ctx.fill();
+    for(let i=0;i<4;i++)rr(108+i*25,225,12,35,2,"#8ba7ad");
+  }else if(city==="london"){
+    rr(115,170,65,120,5,"#d7bd8a");
+    ctx.fillStyle="#d7bd8a";
+    ctx.beginPath();ctx.moveTo(110,170);ctx.lineTo(148,115);ctx.lineTo(185,170);ctx.fill();
+    rr(136,110,24,65,3,"#d7bd8a");
+    textEmoji("🕰️",148,205,28);
+  }else if(city==="paris"){
+    ctx.strokeStyle="#6d8794";ctx.lineWidth=9;
     ctx.beginPath();
-    ctx.moveTo(105,135);ctx.lineTo(180,65);ctx.lineTo(260,135);
-    ctx.lineTo(225,135);ctx.lineTo(180,100);ctx.lineTo(140,135);
-    ctx.fill();
-    ctx.fillStyle="#638c9e";ctx.fillRect(169,45,22,22);
-    ctx.fillStyle="#e8f7fa";
-    for(let y=150;y<285;y+=20)ctx.fillRect(120,y,120,4);
-    ctx.fillStyle="#53798b";ctx.fillRect(175,35,10,14);
-    ctx.fillStyle="#8fc8d8";ctx.fillRect(0,300,W,20);
-  }
-
-  if(city==="sydney"){
-    ctx.fillStyle="#f8f5e9";
+    ctx.moveTo(150,135);ctx.lineTo(95,290);
+    ctx.moveTo(150,135);ctx.lineTo(205,290);
+    ctx.moveTo(115,230);ctx.lineTo(185,230);
+    ctx.moveTo(130,185);ctx.lineTo(170,185);
+    ctx.stroke();
+    rr(88,286,124,8,2,"#6d8794");
+  }else if(city==="newyork"){
+    drawHouse(90,190,"#a5c5d3","#718da1");
+    drawHouse(185,160,"#8faebe","#66889b");
+    drawHouse(285,205,"#b6ccd6","#7898a8");
+    rr(215,105,40,55,3,"#6d899c");
+  }else if(city==="kaohsiung"){
+    // 高雄 85 大樓
+    ctx.fillStyle="#84b5c6";
+    ctx.beginPath();
+    ctx.moveTo(110,285);ctx.lineTo(125,160);ctx.lineTo(150,130);
+    ctx.lineTo(175,160);ctx.lineTo(190,285);ctx.fill();
+    ctx.fillStyle="#b8dce5";
+    ctx.fillRect(143,105,14,25);
+    for(let y=175;y<275;y+=17){
+      ctx.fillStyle="#e9f8fa";
+      ctx.fillRect(125,y,50,4);
+    }
+    rr(115,280,70,9,2,"#678fa0");
+  }else if(city==="sydney"){
+    ctx.fillStyle="#fff";
     for(let i=0;i<4;i++){
       ctx.beginPath();
-      ctx.moveTo(90+i*45,285);
-      ctx.quadraticCurveTo(90+i*45,170,145+i*38,155);
-      ctx.quadraticCurveTo(135+i*40,220,130+i*40,285);
+      ctx.moveTo(100+i*28,280);
+      ctx.quadraticCurveTo(100+i*28,185,145+i*23,175);
+      ctx.quadraticCurveTo(130+i*25,235,130+i*25,280);
       ctx.fill();
     }
-    ctx.fillStyle="#d5e6ed";ctx.fillRect(80,285,230,15);
-    ctx.fillStyle="#82bfd1";ctx.fillRect(0,300,W,18);
-  }
-
-  if(city==="tokyo"){
-    ctx.strokeStyle="#e65d45";ctx.lineWidth=11;
+    rr(90,280,150,8,3,"#86b7c8");
+  }else if(city==="tokyo"){
+    ctx.strokeStyle="#e76c52";ctx.lineWidth=10;
     ctx.beginPath();
-    ctx.moveTo(170,55);ctx.lineTo(100,300);
-    ctx.moveTo(170,55);ctx.lineTo(240,300);
-    ctx.moveTo(125,210);ctx.lineTo(215,210);
-    ctx.moveTo(145,145);ctx.lineTo(195,145);
-    ctx.moveTo(100,300);ctx.lineTo(240,300);
+    ctx.moveTo(145,130);ctx.lineTo(90,285);
+    ctx.moveTo(145,130);ctx.lineTo(200,285);
+    ctx.moveTo(110,225);ctx.lineTo(180,225);
     ctx.stroke();
-    ctx.fillStyle="#fff";ctx.fillRect(135,210,70,7);ctx.fillRect(150,145,40,7);
+    rr(82,282,126,8,2,"#e76c52");
   }
 }
 
-function drawTrees(){
-  for(let i=0;i<9;i++){
-    let x=(i*125+sceneryOffset*.65)%1100-80;
-    let y=280+(i%2)*10;
-    ctx.fillStyle="#79563c";ctx.fillRect(x-5,y-35,10,45);
-    ctx.fillStyle="#17694d";
-    for(let j=0;j<3;j++){
-      ctx.beginPath();
-      ctx.moveTo(x,y-105+j*25);
-      ctx.lineTo(x-27+j*5,y-45+j*20);
-      ctx.lineTo(x+27-j*5,y-45+j*20);
-      ctx.closePath();ctx.fill();
-    }
-    ctx.fillStyle="#f7d45b";
-    ctx.beginPath();ctx.arc(x,y-107,5,0,Math.PI*2);ctx.fill();
-  }
+function drawTown(){
+  drawHouse(20,225,"#f5b8a8","#c85e60");
+  drawHouse(260,230,"#f3d28d","#d77a55");
+  drawHouse(570,220,"#a8d5c5","#d46d6d");
+  drawHouse(790,225,"#c4b9e5","#8b78b8");
+
+  drawPine(230,300,.9);
+  drawPine(520,300,1.1);
+  drawPine(750,300,.9);
+  drawPine(380,300,.65);
+
+  drawLandmark();
 }
 
 function drawRoad(){
-  ctx.fillStyle="#e9f2f5";ctx.fillRect(0,300,W,240);
-
-  // 道路外框
-  ctx.fillStyle="#667d8a";
+  // 道路：沒有跑道分隔線、沒有斜線、沒有速度線
+  ctx.fillStyle="#d9edf5";
   ctx.beginPath();
   ctx.moveTo(300,300);
   ctx.lineTo(600,300);
   ctx.lineTo(850,540);
   ctx.lineTo(50,540);
-  ctx.closePath();ctx.fill();
+  ctx.closePath();
+  ctx.fill();
 
-  ctx.strokeStyle="#fff";ctx.lineWidth=5;
-  ctx.beginPath();
-  ctx.moveTo(300,300);ctx.lineTo(50,540);
-  ctx.moveTo(600,300);ctx.lineTo(850,540);
-  ctx.stroke();
-
-  // 修正後的兩條跑道分隔線
-  ctx.strokeStyle="#ffffffcc";
-  ctx.lineWidth=4;
-  ctx.beginPath();
-  ctx.moveTo(400,300);ctx.lineTo(316.7,540);
-  ctx.moveTo(500,300);ctx.lineTo(583.3,540);
-  ctx.stroke();
-
-  // 路面速度線
-  ctx.strokeStyle="#ffffff55";ctx.lineWidth=3;
-  for(let i=0;i<8;i++){
-    let y=320+((i*34+sceneryOffset*2)%220);
-    let t=(y-300)/240;
-    let left=300-250*t;
-    let right=600+250*t;
-    ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();
+  // 道路只保留柔和的雪地質感
+  ctx.fillStyle="#ffffff88";
+  for(let i=0;i<22;i++){
+    let x=(i*73+sceneryOffset*.25)%W;
+    let y=320+(i*37)%210;
+    ctx.beginPath();ctx.arc(x,y,2+(i%3),0,Math.PI*2);ctx.fill();
   }
 }
 
-function background(){
-  drawSky();drawLandmark();drawTrees();drawRoad();
-  for(let i=0;i<45;i++){
-    let x=(i*83+sceneryOffset*.4)%W;
-    let y=(i*47+sceneryOffset*1.2)%H;
-    ctx.fillStyle="#ffffffcc";
-    ctx.beginPath();ctx.arc(x,y,2+(i%3),0,Math.PI*2);ctx.fill();
+function drawSnowfall(){
+  ctx.fillStyle="#fff";
+  for(const s of snow){
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
+    if(running&&!paused){
+      s.y+=s.v;
+      s.x-=.12;
+      if(s.y>H){s.y=-5;s.x=Math.random()*W}
+      if(s.x<0)s.x=W;
+    }
   }
 }
 
@@ -382,91 +366,93 @@ function drawObject(o){
   ctx.save();ctx.translate(p.x,p.y);
 
   if(o.type==="gift"){
-    ctx.font=`${Math.round(28*s)}px serif`;
-    ctx.textAlign="center";ctx.fillText("🎁",0,-12*s);
+    ctx.font=`${Math.round(29*s)}px serif`;
+    ctx.textAlign="center";ctx.fillText("🎁",0,-10*s);
   }else if(o.type==="bush"){
-    ctx.fillStyle="#24734c";
+    ctx.fillStyle="#27794e";
     ctx.beginPath();
     ctx.arc(-12*s,-8*s,13*s,0,Math.PI*2);
-    ctx.arc(0,-14*s,16*s,0,Math.PI*2);
+    ctx.arc(0,-15*s,16*s,0,Math.PI*2);
     ctx.arc(13*s,-8*s,13*s,0,Math.PI*2);
     ctx.fill();
     ctx.fillStyle="#fff";
-    ctx.beginPath();ctx.arc(-5*s,-18*s,3*s,0,Math.PI*2);ctx.fill();
-  }else if(o.type==="lamp"){
-    ctx.fillStyle="#485968";ctx.fillRect(-3*s,-65*s,6*s,65*s);
-    ctx.fillRect(-3*s,-65*s,22*s,5*s);
-    ctx.fillStyle="#ffe59a";
-    ctx.beginPath();ctx.arc(18*s,-62*s,8*s,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(0,-22*s,3*s,0,Math.PI*2);ctx.fill();
+  }else{
+    ctx.fillStyle="#896d4e";
+    ctx.fillRect(-3*s,-60*s,6*s,60*s);
+    ctx.fillRect(-3*s,-60*s,22*s,5*s);
+    ctx.fillStyle="#ffe9a3";
+    ctx.beginPath();ctx.arc(18*s,-57*s,9*s,0,Math.PI*2);ctx.fill();
   }
   ctx.restore();
 }
 
-function drawCharacter(){
-  const x=laneX[lane],y=445-jump,type=$("character").value;
-  ctx.save();ctx.translate(x,y);
+function drawPlayer(){
+  const x=laneX[lane],y=445-jump;
+  const type=$("character").value;
 
-  ctx.fillStyle="#26364a44";
-  ctx.beginPath();ctx.ellipse(0,22+jump*.15,28,8,0,0,Math.PI*2);ctx.fill();
+  ctx.save();ctx.translate(x,y);
+  ctx.fillStyle="#6c849044";
+  ctx.beginPath();ctx.ellipse(0,22+jump*.1,28,8,0,0,Math.PI*2);ctx.fill();
 
   if(type==="santa"){
-    roundedRect(-19,-38,38,43,10,"#d83b4d");
-    ctx.fillStyle="#fff";ctx.fillRect(-18,-5,36,8);
-    ctx.fillStyle="#f1c7a2";
-    ctx.beginPath();ctx.arc(0,-48,17,0,Math.PI*2);ctx.fill();
+    rr(-19,-39,38,44,10,"#d83d50");
+    rr(-18,-5,36,8,4,"#fff");
+    ctx.fillStyle="#f2c9a6";
+    ctx.beginPath();ctx.arc(0,-51,17,0,Math.PI*2);ctx.fill();
     ctx.fillStyle="#fff";
-    ctx.beginPath();ctx.arc(0,-37,13,0,Math.PI);ctx.fill();
-    ctx.fillStyle="#d83b4d";
-    ctx.beginPath();ctx.moveTo(-19,-55);ctx.lineTo(0,-83);ctx.lineTo(20,-55);ctx.fill();
-    ctx.fillStyle="#fff";
-    ctx.beginPath();ctx.arc(0,-82,6,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(0,-42,13,0,Math.PI);ctx.fill();
+    ctx.fillStyle="#d83d50";
+    ctx.beginPath();ctx.moveTo(-19,-56);ctx.lineTo(0,-84);ctx.lineTo(20,-56);ctx.fill();
+    textEmoji("⚪",0,-80,12);
   }else if(type==="snowman"){
     ctx.fillStyle="#fff";
-    ctx.beginPath();ctx.arc(0,-24,24,0,Math.PI*2);ctx.arc(0,-57,17,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle="#25384a";
-    ctx.beginPath();ctx.arc(-6,-60,2.5,0,Math.PI*2);ctx.arc(6,-60,2.5,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle="#f28b32";
+    ctx.beginPath();ctx.arc(0,-25,24,0,Math.PI*2);ctx.arc(0,-58,17,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#354b60";
+    ctx.beginPath();ctx.arc(-6,-61,2.5,0,Math.PI*2);ctx.arc(6,-61,2.5,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#f19b4a";
     ctx.beginPath();ctx.moveTo(0,-54);ctx.lineTo(15,-51);ctx.lineTo(0,-48);ctx.fill();
-    ctx.fillStyle="#c93b4d";ctx.fillRect(-17,-77,34,7);ctx.fillRect(-10,-96,20,20);
+    rr(-17,-78,34,7,2,"#d94b5d");
+    rr(-10,-96,20,20,3,"#354b60");
   }else if(type==="reindeer"){
-    roundedRect(-19,-39,38,43,10,"#a86d43");
-    ctx.fillStyle="#a86d43";
-    ctx.beginPath();ctx.arc(0,-52,18,0,Math.PI*2);ctx.fill();
+    rr(-19,-39,38,44,10,"#a96e45");
+    ctx.fillStyle="#a96e45";
+    ctx.beginPath();ctx.arc(0,-53,18,0,Math.PI*2);ctx.fill();
     ctx.strokeStyle="#765039";ctx.lineWidth=5;
     ctx.beginPath();
-    ctx.moveTo(-10,-65);ctx.lineTo(-19,-83);ctx.lineTo(-25,-89);
-    ctx.moveTo(10,-65);ctx.lineTo(19,-83);ctx.lineTo(25,-89);
+    ctx.moveTo(-10,-66);ctx.lineTo(-19,-83);ctx.lineTo(-25,-89);
+    ctx.moveTo(10,-66);ctx.lineTo(19,-83);ctx.lineTo(25,-89);
     ctx.stroke();
-    ctx.fillStyle="#d83b4d";
+    ctx.fillStyle="#d83d50";
     ctx.beginPath();ctx.arc(0,-47,5,0,Math.PI*2);ctx.fill();
   }else{
-    roundedRect(-18,-39,36,43,9,"#329b75");
-    ctx.fillStyle="#f1c7a2";
+    rr(-18,-39,36,44,9,"#329b75");
+    ctx.fillStyle="#f2c9a6";
     ctx.beginPath();ctx.arc(0,-52,17,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle="#2e8b69";
+    ctx.fillStyle="#29936d";
     ctx.beginPath();
     ctx.moveTo(-19,-55);ctx.lineTo(-13,-81);ctx.lineTo(0,-65);
     ctx.lineTo(13,-81);ctx.lineTo(19,-55);ctx.fill();
-    ctx.fillStyle="#fff";ctx.fillRect(-17,-41,34,6);
+    rr(-17,-41,34,6,2,"#fff");
   }
 
-  ctx.strokeStyle="#29394a";ctx.lineWidth=5;ctx.lineCap="round";
+  ctx.strokeStyle="#354b60";ctx.lineWidth=5;ctx.lineCap="round";
   ctx.beginPath();
   ctx.moveTo(-10,0);ctx.lineTo(-14,13);
   ctx.moveTo(10,0);ctx.lineTo(14,13);
-  ctx.moveTo(-17,-26);ctx.lineTo(-27,-14);
-  ctx.moveTo(17,-26);ctx.lineTo(27,-14);
+  ctx.moveTo(-17,-25);ctx.lineTo(-27,-14);
+  ctx.moveTo(17,-25);ctx.lineTo(27,-14);
   ctx.stroke();
   ctx.restore();
 }
 
 function draw(){
-  background();
+  drawSnow();
+  drawTown();
+  drawRoad();
   objects.slice().sort((a,b)=>a.z-b.z).forEach(drawObject);
-  drawCharacter();
-  ctx.fillStyle="#fff";ctx.font="bold 18px system-ui";
-  ctx.textAlign="center";
-  ctx.fillText("❄ CHRISTMAS RUSH ❄",W/2,30);
+  drawPlayer();
+  drawSnowfall();
 }
 
 function spawnWave(){
@@ -475,41 +461,36 @@ function spawnWave(){
     const j=Math.floor(Math.random()*(i+1));
     [lanes[i],lanes[j]]=[lanes[j],lanes[i]];
   }
-
-  // 一波兩個物件，留出反應空間
-  const count=Math.random()<.7?2:3;
+  const count=Math.random()<.75?2:3;
   for(let i=0;i<count;i++){
-    let type;
-    if(i===0)type="gift";
-    else type=Math.random()<.5?"bush":"lamp";
+    const type=i===0?"gift":(Math.random()<.5?"bush":"lamp");
     objects.push({lane:lanes[i],z:0,type});
   }
 }
 
 function update(t){
   if(!running||paused)return;
-
   const dt=Math.min((t-last)/16.67||1,2);
   last=t;
 
-  // 慢速設定
-  speed=Math.min(0.9+distance/2500,1.8);
+  // 更慢的速度：慢慢增加，最高也不會太快
+  speed=Math.min(.45+distance/7000,.85);
   distance+=speed*.12*dt;
   sceneryOffset+=speed*dt;
 
   spawnTimer+=dt;
-  if(spawnTimer>rand(150,190)){
+  if(spawnTimer>220){
     spawnTimer=0;
     spawnWave();
   }
 
-  if(jump>0)jump=Math.max(0,jump-5.2*dt);
+  if(jump>0)jump=Math.max(0,jump-4.5*dt);
 
   for(let i=objects.length-1;i>=0;i--){
     const o=objects[i];
 
-    // 障礙物以較慢速度接近玩家
-    o.z+=.0035*speed*dt;
+    // 障礙物接近速度再次降低
+    o.z+=.0028*speed*dt;
 
     if(o.z>.88&&o.z<.98&&o.lane===lane){
       if(o.type==="gift"){
@@ -524,7 +505,6 @@ function update(t){
       endGame();
       return;
     }
-
     if(o.z>1.08)objects.splice(i,1);
   }
 
@@ -534,19 +514,8 @@ function update(t){
   requestAnimationFrame(update);
 }
 
-function showReady(){
-  running=false;paused=false;
-  $("pauseBtn").disabled=true;
-  $("pauseBtn").textContent="⏸ 暫停";
-  $("dialogTitle").textContent="準備好出發了嗎？";
-  $("dialogText").innerHTML="選擇角色和城市，開始你的聖誕跑酷冒險！";
-  $("startBtn").textContent="開始遊戲";
-  $("overlay").classList.remove("hidden");
-  draw();
-}
-
 function start(){
-  distance=0;gifts=0;speed=0.9;
+  distance=0;gifts=0;speed=.45;
   spawnTimer=0;objects=[];lane=1;jump=0;
   sceneryOffset=0;running=true;paused=false;
 
@@ -561,6 +530,17 @@ function start(){
   requestAnimationFrame(update);
 }
 
+function showReady(){
+  running=false;paused=false;
+  $("pauseBtn").disabled=true;
+  $("pauseBtn").textContent="⏸ 暫停";
+  $("dialogTitle").textContent="準備好出發了嗎？";
+  $("dialogText").textContent="選擇喜歡的角色和城市，開始聖誕冒險吧！";
+  $("startBtn").textContent="開始遊戲";
+  $("overlay").classList.remove("hidden");
+  draw();
+}
+
 function endGame(){
   running=false;paused=false;
   const score=Math.floor(distance);
@@ -568,9 +548,8 @@ function endGame(){
   localStorage.setItem("christmasBest",best);
   $("best").textContent=best;
   $("pauseBtn").disabled=true;
-  $("pauseBtn").textContent="⏸ 暫停";
-  $("dialogTitle").textContent="🎉 這次跑了 "+score+" m！";
-  $("dialogText").innerHTML="收集了 "+gifts+" 份聖誕禮物 🎁<br>再挑戰一次吧！";
+  $("dialogTitle").textContent="🎉 遊戲結束！";
+  $("dialogText").innerHTML="這次跑了 "+score+" m！<br>收集了 "+gifts+" 份禮物 🎁";
   $("startBtn").textContent="再玩一次";
   $("overlay").classList.remove("hidden");
 }
@@ -578,11 +557,10 @@ function endGame(){
 function togglePause(){
   if(!running)return;
   paused=!paused;
-
   if(paused){
     $("pauseBtn").textContent="▶ 繼續";
-    $("dialogTitle").textContent="⏸ 遊戲暫停中";
-    $("dialogText").textContent="休息一下！準備好後按下繼續。";
+    $("dialogTitle").textContent="⏸ 暫停中";
+    $("dialogText").textContent="休息一下，準備好再繼續！";
     $("startBtn").textContent="繼續遊戲";
     $("overlay").classList.remove("hidden");
   }else{
@@ -593,23 +571,22 @@ function togglePause(){
   }
 }
 
-function act(action){
+function act(a){
   if(!running||paused)return;
-  if(action==="left")lane=Math.max(0,lane-1);
-  if(action==="right")lane=Math.min(2,lane+1);
-  if(action==="jump"&&jump===0)jump=145;
+  if(a==="left")lane=Math.max(0,lane-1);
+  if(a==="right")lane=Math.min(2,lane+1);
+  if(a==="jump"&&jump===0)jump=155;
   draw();
 }
 
-$("startBtn").addEventListener("click",()=>{
+$("startBtn").onclick=()=>{
   if(running&&paused){togglePause();return}
   if(!running)start();
-});
+};
+$("pauseBtn").onclick=togglePause;
 
-$("pauseBtn").addEventListener("click",togglePause);
-
-document.querySelectorAll("[data-act]").forEach(btn=>{
-  btn.addEventListener("click",()=>act(btn.dataset.act));
+document.querySelectorAll("[data-act]").forEach(b=>{
+  b.onclick=()=>act(b.dataset.act);
 });
 
 document.addEventListener("keydown",e=>{
@@ -642,8 +619,8 @@ canvas.addEventListener("touchend",e=>{
   touchStart=null;
 },{passive:true});
 
-$("character").addEventListener("change",draw);
-$("city").addEventListener("change",draw);
+$("character").onchange=draw;
+$("city").onchange=draw;
 
 showReady();
 </script>
