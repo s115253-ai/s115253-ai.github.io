@@ -4,328 +4,520 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LyricSync</title>
+<title>Christmas Rush 聖誕跑酷</title>
 <style>
-:root {
-  --bg: #f5f0e8;
-  --card: #fffdf8;
-  --coffee: #806b58;
-  --text: #40382f;
-  --muted: #938779;
-  --line: #e7dfd3;
-  --matcha: #9a9b78;
+*{box-sizing:border-box}
+body{
+ margin:0;padding:15px;
+ font-family:system-ui,sans-serif;
+ color:#293448;
+ background:linear-gradient(#9ddaff,#f4faff);
+ display:flex;justify-content:center;
 }
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, "Noto Sans TC", sans-serif;
+main{width:min(950px,100%)}
+h1{color:#c93449;margin:5px 0}
+.panel{
+ background:#ffffffdf;padding:12px;
+ border-radius:20px;
+ box-shadow:0 10px 30px #426b8a30;
 }
-header {
-  padding: 22px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--line);
+.top{
+ display:flex;justify-content:space-between;
+ flex-wrap:wrap;gap:10px;margin-bottom:10px
 }
-.logo { font-size: 25px; font-weight: 800; letter-spacing: -1px; }
-.logo span { color: var(--coffee); }
-header small { color: var(--muted); }
-main {
-  max-width: 1100px;
-  margin: 35px auto;
-  padding: 0 20px;
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:#eaf4ff;padding:8px 12px;border-radius:12px;font-weight:bold}
+.stat span{color:#d13e50}
+select,button{
+ border:0;border-radius:12px;padding:10px;
+ font-weight:bold;cursor:pointer;font-size:14px
 }
-h1 { font-size: 30px; margin-bottom: 8px; }
-.subtitle { color: var(--muted); margin-bottom: 25px; }
-.search {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 25px;
+select{background:#eaf4ff}
+button{background:#e94b59;color:white;box-shadow:0 3px #b92d40}
+button:active{transform:translateY(2px)}
+.stage{position:relative;overflow:hidden;border-radius:16px}
+canvas{width:100%;display:block;touch-action:none}
+.overlay{
+ position:absolute;inset:0;background:#172c4277;
+ display:grid;place-items:center;padding:15px
 }
-input, select, button {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 13px;
-  font-size: 15px;
+.dialog{
+ background:#fff9ef;border:3px solid white;
+ border-radius:22px;padding:22px;text-align:center;
+ max-width:420px
 }
-input {
-  flex: 1;
-  min-width: 0;
-  background: var(--card);
-  color: var(--text);
+.dialog h2{color:#c93449}
+.big{font-size:48px}
+.hidden{display:none}
+.controls{
+ display:flex;gap:8px;justify-content:center;
+ margin:12px 0;flex-wrap:wrap
 }
-button {
-  background: var(--coffee);
-  color: white;
-  cursor: pointer;
-  border: none;
-  font-weight: 600;
+.controls button{background:#527c9d;box-shadow:0 3px #34536c}
+.hint{text-align:center;font-size:12px;color:#607187}
+.rules{
+ margin-top:15px;padding:15px;
+ background:linear-gradient(135deg,#fff8ed,#edf7ff);
+ border-radius:15px
 }
-button:hover { opacity: .85; }
-.layout {
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  gap: 22px;
+.rules h2{color:#c93449;margin:0 0 12px}
+.rule-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.rule{
+ background:white;border-radius:12px;
+ padding:11px;border:1px solid #e7edf2
 }
-.panel {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 20px;
-}
-.video {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #ddd5c9;
-  border-radius: 12px;
-  overflow: hidden;
-}
-.video iframe { width: 100%; height: 100%; border: 0; }
-.video-placeholder {
-  height: 100%;
-  display: grid;
-  place-items: center;
-  color: var(--muted);
-}
-.song-title { font-size: 19px; font-weight: 700; margin-top: 16px; }
-.song-info { color: var(--muted); font-size: 13px; margin-top: 6px; }
-.panel-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-}
-.panel-heading h2 { font-size: 18px; margin: 0; }
-select { background: var(--card); color: var(--text); }
-.lyrics {
-  max-height: 450px;
-  overflow-y: auto;
-}
-.lyric-line {
-  padding: 15px 10px;
-  border-bottom: 1px solid var(--line);
-  border-radius: 8px;
-  cursor: pointer;
-  color: var(--muted);
-}
-.lyric-line.active {
-  background: #f0eee4;
-  color: var(--text);
-  border-left: 3px solid var(--matcha);
-}
-.original { font-size: 16px; font-weight: 700; }
-.translation { font-size: 14px; margin-top: 7px; }
-.notice {
-  background: #f3eee6;
-  border-radius: 12px;
-  padding: 15px;
-  color: var(--coffee);
-  font-size: 14px;
-  line-height: 1.7;
-}
-.controls { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
-.controls button { padding: 9px 13px; font-size: 13px; }
-footer {
-  text-align: center;
-  padding: 35px;
-  color: var(--muted);
-  font-size: 12px;
-}
-@media(max-width: 760px) {
-  .layout { grid-template-columns: 1fr; }
-  .search { flex-direction: column; }
-  header { padding: 18px 20px; }
+.rule b{display:block;margin-bottom:4px}
+.rule small{color:#667487;line-height:1.5}
+@media(max-width:550px){
+ .rule-grid{grid-template-columns:1fr}
+ .controls button{flex:1}
 }
 </style>
 </head>
 <body>
-
+<main>
 <header>
-  <div class="logo">Lyric<span>Sync</span> ♫</div>
-  <small>Listen · Read · Understand</small>
+<h1>🎄 Christmas Rush</h1>
+<p>聖誕極速跑酷｜穿越雪國小鎮！</p>
 </header>
 
-<main>
-  <h1>讓每一句歌詞，都跟上音樂。</h1>
-  <p class="subtitle">貼上 MV 連結，開始你的歌詞之旅。</p>
+<div class="panel">
+<div class="top">
+ <div class="stats">
+  <div class="stat">距離 <span id="distance">0</span> m</div>
+  <div class="stat">禮物 <span id="gifts">0</span> 🎁</div>
+  <div class="stat">最高 <span id="best">0</span> m</div>
+ </div>
+ <label>角色
+ <select id="character">
+  <option value="santa">🎅 聖誕老人</option>
+  <option value="snowman">☃️ 雪人</option>
+  <option value="reindeer">🦌 麋鹿</option>
+  <option value="elf">🧝 聖誕精靈</option>
+ </select>
+ </label>
+</div>
 
-  <div class="search">
-    <input id="youtubeUrl" type="url"
-      placeholder="貼上 YouTube MV 網址，例如 https://www.youtube.com/watch?v=...">
-    <button onclick="loadVideo()">載入 MV</button>
-  </div>
+<div class="stage">
+<canvas id="game" width="840" height="520"></canvas>
+<div class="overlay" id="overlay">
+ <div class="dialog">
+  <div class="big">🎅🎄🎁</div>
+  <h2 id="dialogTitle">聖誕跑酷大冒險！</h2>
+  <p id="dialogText">
+   歡迎來到聖誕小鎮！<br>
+   閃避障礙物，收集聖誕禮物！
+  </p>
+  <button id="startBtn">開始遊戲</button>
+ </div>
+</div>
+</div>
 
-  <div class="layout">
-    <section class="panel">
-      <div class="video" id="videoBox">
-        <div class="video-placeholder">♪ 等待載入 MV ♪</div>
-      </div>
-      <div class="song-title" id="songTitle">尚未載入歌曲</div>
-      <div class="song-info" id="songInfo">貼上 YouTube 連結開始</div>
-      <div class="controls">
-        <button onclick="seek(-5)">⏪ 往前 5 秒</button>
-        <button onclick="seek(5)">往後 5 秒 ⏩</button>
-      </div>
-    </section>
+<div class="controls">
+ <button data-act="left">⬅ 左移</button>
+ <button data-act="jump">⬆ 跳躍</button>
+ <button data-act="slide">⬇ 滑行</button>
+ <button data-act="right">右移 ➡</button>
+</div>
 
-    <section class="panel">
-      <div class="panel-heading">
-        <h2>♫ 歌詞 Lyrics</h2>
-        <select id="language" onchange="changeLanguage()">
-          <option value="zh-TW">繁體中文</option>
-          <option value="en">English</option>
-          <option value="ja">日本語</option>
-          <option value="ko">한국어</option>
-          <option value="es">Español</option>
-        </select>
-      </div>
+<div class="hint">
+鍵盤：← → 移動・↑ 跳躍・↓ 滑行・空白鍵開始<br>
+手機：在畫面上滑動或使用按鈕
+</div>
 
-      <div class="notice" id="lyricNotice">
-        請先載入 MV。系統會檢查是否有這首歌曲的合法歌詞與時間資料。
-        不會使用不相干的範例歌詞。
-      </div>
-
-      <div class="lyrics" id="lyrics"></div>
-    </section>
-  </div>
+<section class="rules">
+<h2>📜 遊戲規則</h2>
+<div class="rule-grid">
+ <div class="rule">
+  <b>🏃 左右移動</b>
+  <small>使用方向鍵或左右滑動，切換三條跑道。</small>
+ </div>
+ <div class="rule">
+  <b>⬆️ 跳躍</b>
+  <small>向上滑動或按上鍵，跳過路障。</small>
+ </div>
+ <div class="rule">
+  <b>⬇️ 滑行</b>
+  <small>向下滑動或按下鍵，躲避低矮障礙。</small>
+ </div>
+ <div class="rule">
+  <b>🎁 收集禮物</b>
+  <small>碰到禮物即可收集，增加禮物數量。</small>
+ </div>
+ <div class="rule">
+  <b>💥 遊戲結束</b>
+  <small>撞上未成功閃避的障礙物就會結束。</small>
+ </div>
+ <div class="rule">
+  <b>🏆 挑戰紀錄</b>
+  <small>盡可能跑遠，突破自己的最高距離。</small>
+ </div>
+</div>
+<p>⭐ 距離越遠，速度越快！祝你聖誕快樂！</p>
+</section>
+</div>
 </main>
 
-<footer>LyricSync · Your music, your language.</footer>
-
 <script>
-let player = null;
-let syncTimer = null;
-let lyricData = [];
+(()=>{
+const canvas=document.getElementById('game');
+const ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+const W=840,H=520;
 
-function getVideoId(url) {
-  try {
-    const parsed = new URL(url);
-    if (parsed.hostname.includes("youtu.be")) {
-      return parsed.pathname.slice(1).split("/")[0];
-    }
-    if (parsed.searchParams.get("v")) {
-      return parsed.searchParams.get("v");
-    }
-    const parts = parsed.pathname.split("/");
-    const embedIndex = parts.indexOf("embed");
-    if (embedIndex >= 0) return parts[embedIndex + 1];
-    return null;
-  } catch {
-    return null;
+let running=false,lane=1;
+let distance=0,gifts=0,speed=5;
+let objects=[],spawn=0,jump=0,slide=0,last=0;
+let best=Number(localStorage.getItem('christmasBest')||0);
+$('best').textContent=best;
+
+const characters={
+ santa:{body:'#e94b59',face:'#ffd6b0'},
+ snowman:{body:'#fff',face:'#fff'},
+ reindeer:{body:'#a96b42',face:'#c98a58'},
+ elf:{body:'#55a879',face:'#ffd6b0'}
+};
+
+function background(){
+ let g=ctx.createLinearGradient(0,0,0,H);
+ g.addColorStop(0,'#64b2e8');
+ g.addColorStop(1,'#f6fcff');
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+
+ // 月亮
+ ctx.fillStyle='#fff2c8';
+ ctx.beginPath();ctx.arc(700,80,36,0,7);ctx.fill();
+
+ // 遠方雪山
+ ctx.fillStyle='#d3eaff';
+ ctx.beginPath();ctx.moveTo(0,250);
+ for(let x=0;x<=W;x+=80)
+ ctx.lineTo(x,185+Math.sin(x*.014)*30);
+ ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fill();
+
+ // 聖誕小鎮房屋
+ const houses=[
+  [10,105,125,'#d97878'],
+  [135,90,95,'#e8b45e'],
+  [610,100,110,'#87b9a1'],
+  [725,105,125,'#d97878']
+ ];
+ houses.forEach(([x,w,h,c])=>{
+  let y=300-h;
+  ctx.fillStyle=c;ctx.fillRect(x,y,w,h);
+  ctx.fillStyle='white';
+  ctx.beginPath();
+  ctx.moveTo(x-10,y+5);
+  ctx.lineTo(x+w/2,y-48);
+  ctx.lineTo(x+w+10,y+5);
+  ctx.fill();
+
+  ctx.fillStyle='#ffe7a6';
+  for(let i=0;i<2;i++){
+   ctx.fillRect(x+15+i*42,y+30,23,25);
   }
-}
+  ctx.fillStyle='#985b49';
+  ctx.fillRect(x+w*.4,y+h-45,w*.2,45);
+ });
 
-function loadVideo() {
-  const url = document.getElementById("youtubeUrl").value.trim();
-  const id = getVideoId(url);
-
-  if (!id) {
-    alert("請輸入有效的 YouTube MV 網址。");
-    return;
+ // 聖誕樹
+ function tree(x,y,s){
+  ctx.fillStyle='#80563f';
+  ctx.fillRect(x-5*s,y,10*s,25*s);
+  for(let i=0;i<3;i++){
+   ctx.fillStyle=['#18866c','#11765f','#0d6956'][i];
+   ctx.beginPath();
+   ctx.moveTo(x,y-(55-i*24)*s);
+   ctx.lineTo(x-32*s,y+i*18*s);
+   ctx.lineTo(x+32*s,y+i*18*s);
+   ctx.fill();
   }
+  ctx.fillStyle='#ffd66b';
+  ctx.beginPath();ctx.arc(x,y-58*s,5*s,0,7);ctx.fill();
 
-  document.getElementById("videoBox").innerHTML =
-    `<iframe id="ytplayer"
-      src="https://www.youtube.com/embed/${encodeURIComponent(id)}?enablejsapi=1"
-      allow="autoplay; encrypted-media; picture-in-picture"
-      allowfullscreen></iframe>`;
-
-  document.getElementById("songTitle").textContent = "YouTube MV 已載入";
-  document.getElementById("songInfo").textContent = "影片 ID：" + id;
-  document.getElementById("lyricNotice").textContent =
-    "已載入影片。這個單檔版本尚未連接有授權的歌詞資料庫，因此不會猜測歌曲或顯示錯誤歌詞。";
-  document.getElementById("lyrics").innerHTML = "";
-
-  lyricData = [];
-  loadYouTubeApi();
-}
-
-function loadYouTubeApi() {
-  if (window.YT && window.YT.Player) {
-    createPlayer();
-    return;
+  for(let i=0;i<5;i++){
+   ctx.fillStyle=['#f6d46f','#e94b59','#fff'][i%3];
+   ctx.beginPath();
+   ctx.arc(x+Math.sin(i*2)*18*s,y-28*s+i*8*s,3*s,0,7);
+   ctx.fill();
   }
+ }
+ tree(75,290,1.2);
+ tree(180,300,.8);
+ tree(765,290,1.2);
+ tree(665,300,.8);
 
-  if (document.getElementById("yt-api-script")) return;
+ // 雪地
+ ctx.fillStyle='white';
+ ctx.fillRect(0,300,W,30);
 
-  const script = document.createElement("script");
-  script.id = "yt-api-script";
-  script.src = "https://www.youtube.com/iframe_api";
-  document.head.appendChild(script);
+ // 路面透視
+ ctx.fillStyle='#dceaf2';
+ ctx.beginPath();
+ ctx.moveTo(210,220);ctx.lineTo(630,220);
+ ctx.lineTo(800,H);ctx.lineTo(40,H);
+ ctx.fill();
 
-  window.onYouTubeIframeAPIReady = createPlayer;
+ ctx.strokeStyle='white';ctx.lineWidth=6;
+ ctx.beginPath();
+ ctx.moveTo(210,220);ctx.lineTo(40,H);
+ ctx.moveTo(350,220);ctx.lineTo(300,H);
+ ctx.moveTo(490,220);ctx.lineTo(540,H);
+ ctx.moveTo(630,220);ctx.lineTo(800,H);
+ ctx.stroke();
+
+ // 糖果拐杖
+ for(let i=0;i<6;i++){
+  let y=245+i*53;
+  for(let x of [18,822]){
+   ctx.strokeStyle='#e94b59';ctx.lineWidth=8;
+   ctx.beginPath();
+   ctx.moveTo(x,y+25);ctx.lineTo(x,y);
+   ctx.quadraticCurveTo(x,y-12,x+(x<100?12:-12),y-8);
+   ctx.stroke();
+   ctx.strokeStyle='white';ctx.lineWidth=3;
+   ctx.beginPath();ctx.moveTo(x,y+17);ctx.lineTo(x,y+8);ctx.stroke();
+  }
+ }
+
+ // 飄雪
+ for(let i=0;i<45;i++){
+  let x=(i*137+Math.floor(distance*1.3))%W;
+  let y=(i*71+Math.floor(distance*2))%310;
+  ctx.fillStyle='white';
+  ctx.beginPath();
+  ctx.arc(x,y,2+i%3,0,7);ctx.fill();
+ }
 }
 
-function createPlayer() {
-  const frame = document.getElementById("ytplayer");
-  if (!frame || !window.YT) return;
-
-  player = new YT.Player("ytplayer", {
-    events: {
-      onReady: () => startSync()
-    }
-  });
+function laneX(l,z){
+ let p=(z-220)/(H-220);
+ let centers=[270,420,570];
+ return centers[l]+(centers[l]-420)*p*.48;
 }
 
-function startSync() {
-  if (syncTimer) clearInterval(syncTimer);
-  syncTimer = setInterval(updateActiveLyric, 250);
+function character(){
+ let x=laneX(lane,430);
+ let y=jump?380-jump:420;
+ let type=$('character').value;
+ let c=characters[type];
+
+ ctx.save();ctx.translate(x,y);
+
+ ctx.fillStyle='#6e899744';
+ ctx.beginPath();ctx.ellipse(0,32,30,8,0,0,7);ctx.fill();
+
+ if(slide>0){
+  ctx.fillStyle=c.body;
+  ctx.beginPath();ctx.roundRect(-29,0,58,25,13);ctx.fill();
+ }else{
+  ctx.fillStyle=c.body;
+  ctx.beginPath();ctx.roundRect(-22,-8,44,42,15);ctx.fill();
+
+  ctx.fillStyle=c.face;
+  ctx.beginPath();ctx.arc(0,-28,21,0,7);ctx.fill();
+
+  ctx.fillStyle='#263044';
+  ctx.beginPath();
+  ctx.arc(-7,-30,2.5,0,7);
+  ctx.arc(7,-30,2.5,0,7);
+  ctx.fill();
+
+  ctx.strokeStyle='#b76c65';ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(0,-23,6,.15,Math.PI-.15);ctx.stroke();
+
+  if(type==='santa'){
+   ctx.fillStyle='white';
+   ctx.beginPath();ctx.arc(0,-12,15,0,Math.PI);ctx.fill();
+   ctx.fillStyle='#e94b59';
+   ctx.beginPath();ctx.moveTo(-20,-42);
+   ctx.lineTo(16,-42);ctx.lineTo(7,-65);
+   ctx.quadraticCurveTo(-4,-69,-20,-42);ctx.fill();
+   ctx.fillStyle='white';
+   ctx.beginPath();ctx.arc(7,-63,6,0,7);ctx.fill();
+  }
+  if(type==='snowman'){
+   ctx.fillStyle='#d94a59';
+   ctx.fillRect(-16,-50,32,8);
+   ctx.fillRect(-10,-68,20,19);
+  }
+  if(type==='reindeer'){
+   ctx.strokeStyle='#8c593b';ctx.lineWidth=5;
+   ctx.beginPath();
+   ctx.moveTo(-10,-45);ctx.lineTo(-17,-61);
+   ctx.lineTo(-25,-66);
+   ctx.moveTo(10,-45);ctx.lineTo(17,-61);
+   ctx.lineTo(25,-66);ctx.stroke();
+   ctx.fillStyle='#c23b45';
+   ctx.beginPath();ctx.arc(0,-23,5,0,7);ctx.fill();
+  }
+  if(type==='elf'){
+   ctx.fillStyle='#55a879';
+   ctx.beginPath();ctx.moveTo(-20,-42);
+   ctx.lineTo(17,-42);ctx.lineTo(22,-62);
+   ctx.lineTo(-12,-53);ctx.fill();
+  }
+  ctx.fillStyle='#51404b';
+  ctx.fillRect(-20,29,17,10);
+  ctx.fillRect(4,29,17,10);
+ }
+ ctx.restore();
 }
 
-function updateActiveLyric() {
-  if (!player || !player.getCurrentTime) return;
-  const current = player.getCurrentTime();
+function drawObject(o){
+ let s=.35+(o.z-220)/(H-220)*.9;
+ ctx.save();
+ ctx.translate(laneX(o.lane,o.z),o.z);
+ ctx.scale(s,s);
 
-  document.querySelectorAll(".lyric-line").forEach((line, index) => {
-    const item = lyricData[index];
-    if (!item) return;
-
-    const active = current >= item.start &&
-      current < item.end;
-
-    line.classList.toggle("active", active);
-    if (active) {
-      line.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    }
-  });
+ if(o.type==='gift'){
+  ctx.fillStyle='#e94b59';
+  ctx.fillRect(-17,-26,34,30);
+  ctx.fillStyle='#ffd36a';
+  ctx.fillRect(-4,-26,8,30);
+  ctx.fillRect(-17,-15,34,7);
+  ctx.strokeStyle='#ffd36a';ctx.lineWidth=4;
+  ctx.beginPath();
+  ctx.arc(-7,-28,8,Math.PI,7);
+  ctx.arc(7,-28,8,Math.PI,7);
+  ctx.stroke();
+ }else if(o.type==='cone'){
+  ctx.fillStyle='#f4a43b';
+  ctx.beginPath();
+  ctx.moveTo(0,-35);ctx.lineTo(23,12);ctx.lineTo(-23,12);
+  ctx.fill();
+  ctx.fillStyle='white';ctx.fillRect(-15,-1,30,7);
+ }else if(o.type==='snowman'){
+  ctx.fillStyle='white';
+  ctx.beginPath();
+  ctx.arc(0,-12,21,0,7);
+  ctx.arc(0,-40,14,0,7);ctx.fill();
+  ctx.fillStyle='#d94a59';ctx.fillRect(-15,-60,30,7);
+ }else{
+  ctx.fillStyle='#9b664a';
+  ctx.beginPath();ctx.roundRect(-32,-18,64,35,8);ctx.fill();
+ }
+ ctx.restore();
 }
 
-function seek(seconds) {
-  if (!player || !player.getCurrentTime) return;
-  player.seekTo(Math.max(0, player.getCurrentTime() + seconds), true);
+function draw(){
+ background();
+ objects.forEach(drawObject);
+ character();
+ ctx.fillStyle='white';
+ ctx.font='bold 17px system-ui';
+ ctx.fillText('❄ CHRISTMAS RUN ❄',320,35);
 }
 
-function changeLanguage() {
-  // 翻譯需由有授權的資料來源提供。
-  document.getElementById("lyricNotice").textContent =
-    "已選擇 " +
-    document.getElementById("language").selectedOptions[0].text +
-    "。若資料庫沒有此語言的授權翻譯，將不會顯示虛構內容。";
+function spawnObject(){
+ let r=Math.random();
+ let type=r<.42?'gift':r<.68?'cone':r<.84?'snowman':'log';
+ objects.push({lane:Math.floor(Math.random()*3),z:235,type});
 }
 
-function renderLyrics(lines) {
-  lyricData = lines;
-  const container = document.getElementById("lyrics");
-  container.innerHTML = "";
-
-  lines.forEach((line, index) => {
-    const element = document.createElement("div");
-    element.className = "lyric-line";
-    element.innerHTML = `
-      <div class="original"></div>
-      <div class="translation"></div>
-    `;
-    element.querySelector(".original").textContent = line.original;
-    element.querySelector(".translation").textContent = line.translation;
-    element.addEventListener("click", () => {
-      if (player && player.seekTo) player.seekTo(line.start, true);
-    });
-    container.appendChild(element);
-  });
+function endGame(){
+ running=false;
+ let score=Math.floor(distance);
+ best=Math.max(best,score);
+ localStorage.setItem('christmasBest',best);
+ $('best').textContent=best;
+ $('dialogTitle').textContent='哎呀！這次跑了 '+score+' m';
+ $('dialogText').innerHTML='收集了 '+gifts+' 份禮物 🎁<br>再挑戰一次吧！';
+ $('startBtn').textContent='再玩一次';
+ $('overlay').classList.remove('hidden');
 }
+
+function update(t){
+ if(!running)return;
+ let dt=Math.min((t-last)/16.67||1,2);
+ last=t;
+
+ speed=Math.min(5+distance/170,12);
+ distance+=speed*.12*dt;
+
+ spawn+=dt;
+ if(spawn>Math.max(23,58-distance/100)){
+  spawn=0;spawnObject();
+ }
+
+ if(jump>0)jump=Math.max(0,jump-13*dt);
+ if(slide>0)slide=Math.max(0,slide-1.4*dt);
+
+ for(let i=objects.length-1;i>=0;i--){
+  let o=objects[i];
+  o.z+=speed*dt;
+
+  if(o.z>390&&o.z<470&&o.lane===lane){
+   if(o.type==='gift'){
+    gifts++;objects.splice(i,1);continue;
+   }
+   if((o.type==='cone'||o.type==='snowman')&&jump>12){
+    objects.splice(i,1);continue;
+   }
+   if(o.type==='log'&&slide>0){
+    objects.splice(i,1);continue;
+   }
+   endGame();return;
+  }
+  if(o.z>570)objects.splice(i,1);
+ }
+
+ $('distance').textContent=Math.floor(distance);
+ $('gifts').textContent=gifts;
+ draw();
+ requestAnimationFrame(update);
+}
+
+function start(){
+ distance=0;gifts=0;speed=5;
+ spawn=0;objects=[];lane=1;
+ jump=0;slide=0;
+ running=true;
+ $('overlay').classList.add('hidden');
+ last=performance.now();
+ draw();
+ requestAnimationFrame(update);
+}
+
+function act(a){
+ if(!running)return;
+ if(a==='left')lane=Math.max(0,lane-1);
+ if(a==='right')lane=Math.min(2,lane+1);
+ if(a==='jump'&&jump===0&&slide===0)jump=95;
+ if(a==='slide'&&jump===0)slide=24;
+}
+
+$('startBtn').addEventListener('click',start);
+document.querySelectorAll('[data-act]').forEach(b=>{
+ b.addEventListener('click',()=>act(b.dataset.act));
+});
+
+window.addEventListener('keydown',e=>{
+ if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))e.preventDefault();
+ if(!running&&e.key===' ')start();
+ else if(e.key==='ArrowLeft')act('left');
+ else if(e.key==='ArrowRight')act('right');
+ else if(e.key==='ArrowUp')act('jump');
+ else if(e.key==='ArrowDown')act('slide');
+});
+
+let touch=null;
+canvas.addEventListener('touchstart',e=>{
+ touch={x:e.changedTouches[0].clientX,y:e.changedTouches[0].clientY};
+},{passive:true});
+
+canvas.addEventListener('touchend',e=>{
+ if(!touch||!running)return;
+ let dx=e.changedTouches[0].clientX-touch.x;
+ let dy=e.changedTouches[0].clientY-touch.y;
+ if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;
+ if(Math.abs(dx)>Math.abs(dy))act(dx>0?'right':'left');
+ else act(dy>0?'slide':'jump');
+ touch=null;
+},{passive:true});
+
+draw();
+})();
 </script>
-
 </body>
 </html>
