@@ -4,724 +4,731 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Christmas Rush 聖誕環遊跑酷</title>
+<title>Christmas Rush｜聖誕跑酷</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;padding:15px;
- font-family:system-ui,sans-serif;
- color:#293448;
- background:linear-gradient(#9ddaff,#f4faff);
- display:flex;justify-content:center;
+  margin:0;padding:18px;
+  font-family:system-ui,"Noto Sans TC",sans-serif;
+  color:#26364a;
+  background:linear-gradient(#b9e5ff,#f8fbff);
+  display:flex;justify-content:center
 }
-main{width:min(950px,100%)}
-h1{color:#c93449;margin:5px 0}
+main{width:min(980px,100%)}
+header{text-align:center;margin-bottom:14px}
+h1{margin:0;color:#c93449;font-size:clamp(26px,5vw,38px)}
+header p{margin:5px;color:#58718a}
 .panel{
- background:#ffffffdf;padding:12px;
- border-radius:20px;
- box-shadow:0 10px 30px #426b8a30;
+  background:#ffffffed;padding:14px;border-radius:20px;
+  box-shadow:0 10px 30px #426b8a30
 }
 .top{
- display:flex;justify-content:space-between;
- flex-wrap:wrap;gap:10px;margin-bottom:10px
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:12px;margin-bottom:12px
 }
 .stats{display:flex;gap:8px;flex-wrap:wrap}
-.stat{background:#eaf4ff;padding:8px 12px;border-radius:12px;font-weight:bold}
-.stat span{color:#d13e50}
-select,button{
- border:0;border-radius:12px;padding:10px;
- font-weight:bold;cursor:pointer;font-size:14px
+.stat{
+  background:#eaf4ff;padding:8px 12px;
+  border-radius:12px;font-weight:700
 }
-select{background:#eaf4ff}
+.stat span{color:#d13e50}
+.pickers{display:flex;gap:8px;flex-wrap:wrap}
+label{font-size:13px;font-weight:700}
+select,button{
+  border:0;border-radius:12px;padding:10px 12px;
+  font-weight:700;cursor:pointer;font-size:14px
+}
+select{background:#eaf4ff;color:#26364a}
 button{background:#e94b59;color:white;box-shadow:0 3px #b92d40}
-button:active{transform:translateY(2px)}
-.stage{position:relative;overflow:hidden;border-radius:16px}
+button:active{transform:translateY(2px);box-shadow:none}
+button:disabled{opacity:.5;cursor:not-allowed}
+.stage{position:relative;overflow:hidden;border-radius:16px;background:#b8e5ff}
 canvas{width:100%;display:block;touch-action:none}
 .overlay{
- position:absolute;inset:0;background:#172c4277;
- display:grid;place-items:center;padding:15px
+  position:absolute;inset:0;background:#172c4277;
+  display:grid;place-items:center;padding:15px
 }
 .dialog{
- background:#fff9ef;border:3px solid white;
- border-radius:22px;padding:22px;text-align:center;
- max-width:420px;width:100%
+  background:#fff9ef;border:3px solid white;border-radius:22px;
+  padding:22px;text-align:center;max-width:430px;width:100%;
+  box-shadow:0 12px 30px #172c4240
 }
-.dialog h2{color:#c93449}
+.dialog h2{color:#c93449;margin:8px 0}
+.dialog p{line-height:1.7}
 .big{font-size:48px}
-.hidden{display:none}
+.hidden{display:none!important}
 .controls{
- display:flex;gap:8px;justify-content:center;
- margin:12px 0;flex-wrap:wrap
+  display:flex;gap:8px;justify-content:center;
+  margin:12px 0;flex-wrap:wrap
 }
 .controls button{background:#527c9d;box-shadow:0 3px #34536c}
-.hint{text-align:center;font-size:12px;color:#607187}
+.controls .pause{background:#d28a35;box-shadow:0 3px #986020}
+.hint{text-align:center;font-size:12px;color:#607187;line-height:1.8}
 .rules{
- margin-top:15px;padding:15px;
- background:linear-gradient(135deg,#fff8ed,#edf7ff);
- border-radius:15px
+  margin-top:15px;padding:15px;
+  background:linear-gradient(135deg,#fff8ed,#edf7ff);
+  border-radius:15px
 }
 .rules h2{color:#c93449;margin:0 0 12px}
 .rule-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.rule{
- background:white;border-radius:12px;
- padding:11px;border:1px solid #e7edf2
-}
+.rule{background:white;border-radius:12px;padding:11px;border:1px solid #e7edf2}
 .rule b{display:block;margin-bottom:4px}
 .rule small{color:#667487;line-height:1.5}
-@media(max-width:550px){
- .rule-grid{grid-template-columns:1fr}
- .controls button{flex:1}
+@media(max-width:600px){
+  body{padding:8px}
+  .panel{padding:9px}
+  .rule-grid{grid-template-columns:1fr}
+  .controls button{flex:1}
 }
 </style>
 </head>
 <body>
 <main>
 <header>
-<h1>🎄 Christmas Rush</h1>
-<p>聖誕環遊世界跑酷｜帶著禮物穿越七大城市！</p>
+  <h1>🎄 Christmas Rush</h1>
+  <p>聖誕極速跑酷・穿越世界城市，收集聖誕禮物！</p>
 </header>
 
 <div class="panel">
-<div class="top">
- <div class="stats">
-  <div class="stat">距離 <span id="distance">0</span> m</div>
-  <div class="stat">禮物 <span id="gifts">0</span> 🎁</div>
-  <div class="stat">最高 <span id="best">0</span> m</div>
- </div>
- <div style="display:flex;gap:8px;flex-wrap:wrap">
-  <label>角色
-  <select id="character">
-   <option value="santa">🎅 聖誕老人</option>
-   <option value="snowman">☃️ 雪人</option>
-   <option value="reindeer">🦌 麋鹿</option>
-   <option value="elf">🧝 聖誕精靈</option>
-  </select>
-  </label>
-  <label>城市
-  <select id="city">
-   <option value="london">🇬🇧 倫敦</option>
-   <option value="paris">🇫🇷 巴黎</option>
-   <option value="finland">🇫🇮 芬蘭</option>
-   <option value="newyork">🇺🇸 紐約</option>
-   <option value="kaohsiung">🇹🇼 高雄</option>
-   <option value="sydney">🇦🇺 雪梨</option>
-   <option value="tokyo">🇯🇵 東京</option>
-  </select>
-  </label>
- </div>
-</div>
+  <div class="top">
+    <div class="stats">
+      <div class="stat">距離 <span id="distance">0</span> m</div>
+      <div class="stat">禮物 <span id="gifts">0</span> 🎁</div>
+      <div class="stat">最高 <span id="best">0</span> m</div>
+    </div>
+    <div class="pickers">
+      <label>角色
+        <select id="character">
+          <option value="santa">🎅 聖誕老人</option>
+          <option value="snowman">☃️ 雪人</option>
+          <option value="reindeer">🦌 麋鹿</option>
+          <option value="elf">🧝 聖誕精靈</option>
+        </select>
+      </label>
+      <label>城市
+        <select id="city">
+          <option value="london">🇬🇧 倫敦 London</option>
+          <option value="paris">🇫🇷 巴黎 Paris</option>
+          <option value="helsinki">🇫🇮 赫爾辛基 Helsinki</option>
+          <option value="newyork">🇺🇸 紐約 New York</option>
+          <option value="kaohsiung">🇹🇼 高雄 Kaohsiung</option>
+          <option value="sydney">🇦🇺 雪梨 Sydney</option>
+          <option value="tokyo">🇯🇵 東京 Tokyo</option>
+        </select>
+      </label>
+    </div>
+  </div>
 
-<div class="stage">
-<canvas id="game" width="840" height="520"></canvas>
-<div class="overlay" id="overlay">
- <div class="dialog">
-  <div class="big">🎅🎄🎁</div>
-  <h2 id="dialogTitle">聖誕環遊世界！</h2>
-  <p id="dialogText">選擇喜歡的角色和城市，準備出發收集禮物！</p>
-  <button id="startBtn">開始遊戲</button>
- </div>
-</div>
-</div>
+  <div class="stage">
+    <canvas id="game" width="900" height="540"></canvas>
+    <div class="overlay" id="overlay">
+      <div class="dialog">
+        <div class="big">🎅🎄🎁</div>
+        <h2 id="dialogTitle">聖誕跑酷大冒險！</h2>
+        <p id="dialogText">準備好出發了嗎？<br>選擇喜歡的角色和城市，閃避障礙物並收集禮物！</p>
+        <button id="startBtn">開始遊戲</button>
+      </div>
+    </div>
+  </div>
 
-<div class="controls">
- <button data-act="left">⬅ 左移</button>
- <button data-act="jump">⬆ 跳躍</button>
- <button data-act="right">右移 ➡</button>
-</div>
+  <div class="controls">
+    <button data-act="left">⬅ 左移</button>
+    <button data-act="jump">⬆ 跳躍</button>
+    <button class="pause" id="pauseBtn" disabled>⏸ 暫停</button>
+    <button data-act="right">右移 ➡</button>
+  </div>
 
-<div class="hint">
- 鍵盤：← → 移動・↑ 跳躍・空白鍵開始<br>
- 手機：在遊戲畫面上左右或向上滑動
-</div>
+  <div class="hint">
+    鍵盤：← → 移動・↑ 或空白鍵跳躍・P 暫停／繼續<br>
+    手機：使用下方按鈕，或在遊戲畫面左右／向上滑動
+  </div>
 
-<section class="rules">
-<h2>📜 遊戲規則</h2>
-<div class="rule-grid">
- <div class="rule">
-  <b>🏃 左右移動</b>
-  <small>使用方向鍵或左右滑動，切換三條跑道。</small>
- </div>
- <div class="rule">
-  <b>⬆️ 跳躍</b>
-  <small>按上鍵或向上滑動，跳過低矮花叢。</small>
- </div>
- <div class="rule">
-  <b>🎁 收集禮物</b>
-  <small>靠近禮物即可收集，增加禮物數量。</small>
- </div>
- <div class="rule">
-  <b>💡 閃避障礙物</b>
-  <small>避開路燈和花叢，也可以跳過花叢。</small>
- </div>
- <div class="rule">
-  <b>💥 遊戲結束</b>
-  <small>撞上沒有避開的障礙物就會結束。</small>
- </div>
- <div class="rule">
-  <b>🏆 挑戰紀錄</b>
-  <small>跑得越遠越好，挑戰自己的最高距離。</small>
- </div>
-</div>
-<p>⭐ 選擇不同城市，欣賞不同的世界風景！</p>
-</section>
+  <section class="rules">
+    <h2>📜 遊戲規則</h2>
+    <div class="rule-grid">
+      <div class="rule"><b>🏃 左右移動</b><small>使用方向鍵或按鈕，在三條跑道之間切換。</small></div>
+      <div class="rule"><b>⬆️ 跳躍</b><small>跳過花叢等低矮障礙物，跳躍時間比之前更長。</small></div>
+      <div class="rule"><b>🎁 收集禮物</b><small>跑過禮物所在的跑道即可收集。</small></div>
+      <div class="rule"><b>⏸ 暫停遊戲</b><small>按暫停鍵或鍵盤 P，遊戲會停在目前畫面。</small></div>
+    </div>
+  </section>
 </div>
 </main>
 
 <script>
-(()=>{
-const canvas=document.getElementById('game');
-const ctx=canvas.getContext('2d');
-const $=id=>document.getElementById(id);
-const W=840,H=520;
+const $ = id => document.getElementById(id);
+const canvas = $("game");
+const ctx = canvas.getContext("2d");
 
-let running=false;
-let lane=1;
-let distance=0,gifts=0,speed=2.1;
-let objects=[],spawn=0,jump=0,last=0;
-let best=Number(localStorage.getItem('christmasBest')||0);
-$('best').textContent=best;
+let running = false;
+let paused = false;
+let last = 0;
+let lane = 1;
+let jump = 0;
+let distance = 0;
+let gifts = 0;
+let speed = 2.1;
+let spawnTimer = 0;
+let objects = [];
+let sceneryOffset = 0;
+let best = Number(localStorage.getItem("christmasBest") || 0);
 
-const characters={
- santa:{body:'#e94b59',face:'#ffd6b0'},
- snowman:{body:'#fff',face:'#fff'},
- reindeer:{body:'#a96b42',face:'#c98a58'},
- elf:{body:'#55a879',face:'#ffd6b0'}
-};
+$("best").textContent = best;
 
-const cities={
- london:{
-  sky:'#91c8ec',ground:'#dce9ef',
-  buildings:['#bd7474','#d9aa72','#839caf'],
-  name:'LONDON',
-  decoration:'london'
- },
- paris:{
-  sky:'#f5bfc3',ground:'#eee0dc',
-  buildings:['#d7a78d','#e9c6a6','#b98d80'],
-  name:'PARIS',
-  decoration:'paris'
- },
- finland:{
-  sky:'#7ba9d5',ground:'#e8f5ff',
-  buildings:['#a8c7d9','#c6dce8','#8daec9'],
-  name:'FINLAND',
-  decoration:'finland'
- },
- newyork:{
-  sky:'#718bb8',ground:'#d4dce8',
-  buildings:['#667d9d','#8d9fb5','#b0bbc9'],
-  name:'NEW YORK',
-  decoration:'newyork'
- },
- kaohsiung:{
-  sky:'#83c9ed',ground:'#dce9df',
-  buildings:['#e5a46e','#e8c17b','#82b9ad'],
-  name:'KAOHSIUNG',
-  decoration:'kaohsiung'
- },
- sydney:{
-  sky:'#7ec8e9',ground:'#e5e8e4',
-  buildings:['#d98f78','#e5c4a2','#a3b9bb'],
-  name:'SYDNEY',
-  decoration:'sydney'
- },
- tokyo:{
-  sky:'#a7bce9',ground:'#e9e5f1',
-  buildings:['#d48b9a','#a6a7c9','#e5b6b8'],
-  name:'TOKYO',
-  decoration:'tokyo'
- }
-};
+const W = canvas.width, H = canvas.height;
+const laneX = [W*.37, W*.5, W*.63];
 
-function drawTree(x,y,s){
- ctx.fillStyle='#80563f';
- ctx.fillRect(x-5*s,y,10*s,25*s);
- for(let i=0;i<3;i++){
-  ctx.fillStyle=['#18866c','#11765f','#0d6956'][i];
+function rand(min,max){return Math.random()*(max-min)+min}
+
+function roundedRect(x,y,w,h,r,color){
+  ctx.fillStyle=color;
   ctx.beginPath();
-  ctx.moveTo(x,y-(55-i*24)*s);
-  ctx.lineTo(x-32*s,y+i*18*s);
-  ctx.lineTo(x+32*s,y+i*18*s);
+  ctx.roundRect(x,y,w,h,r);
   ctx.fill();
- }
- ctx.fillStyle='#ffd66b';
- ctx.beginPath();ctx.arc(x,y-58*s,5*s,0,7);ctx.fill();
 }
 
-function drawBuilding(x,w,h,c){
- let y=300-h;
- ctx.fillStyle=c;
- ctx.fillRect(x,y,w,h);
- ctx.fillStyle='#f8eee8';
- ctx.beginPath();
- ctx.moveTo(x-8,y+5);
- ctx.lineTo(x+w/2,y-30);
- ctx.lineTo(x+w+8,y+5);
- ctx.fill();
- ctx.fillStyle='#ffe9a9';
- for(let i=0;i<3;i++){
-  ctx.fillRect(x+12+i*30,y+25,16,22);
- }
-}
+function drawSky(){
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,"#83c9f2");
+  g.addColorStop(.65,"#e3f5ff");
+  g.addColorStop(1,"#ffffff");
+  ctx.fillStyle=g;
+  ctx.fillRect(0,0,W,H);
 
-function drawCity(){
- const city=cities[$('city').value]||cities.london;
- let g=ctx.createLinearGradient(0,0,0,H);
- g.addColorStop(0,city.sky);
- g.addColorStop(1,'#f6fcff');
- ctx.fillStyle=g;
- ctx.fillRect(0,0,W,H);
-
- // 太陽或月亮
- ctx.fillStyle='#fff1c2';
- ctx.beginPath();ctx.arc(700,80,35,0,7);ctx.fill();
-
- // 遠方山丘
- ctx.fillStyle='#c8dce8';
- ctx.beginPath();
- ctx.moveTo(0,250);
- for(let x=0;x<=W;x+=80)
-  ctx.lineTo(x,190+Math.sin(x*.014)*28);
- ctx.lineTo(W,H);ctx.lineTo(0,H);
- ctx.fill();
-
- // 城市建築
- const b=city.buildings;
- drawBuilding(10,105,125,b[0]);
- drawBuilding(135,90,95,b[1]);
- drawBuilding(610,100,110,b[2]);
- drawBuilding(725,105,125,b[0]);
-
- // 城市特色地標
- const type=city.decoration;
- ctx.save();
-
- if(type==='london'){
-  // 大笨鐘風格鐘塔
-  ctx.fillStyle='#b68b67';
-  ctx.fillRect(360,115,65,110);
-  ctx.fillStyle='#e8d4a7';
-  ctx.fillRect(369,135,47,45);
-  ctx.fillStyle='#fff3c5';
-  ctx.beginPath();ctx.arc(392,157,17,0,7);ctx.fill();
-  ctx.strokeStyle='#715c4a';ctx.lineWidth=2;
-  ctx.beginPath();ctx.moveTo(392,157);ctx.lineTo(392,145);
-  ctx.moveTo(392,157);ctx.lineTo(402,161);ctx.stroke();
-  ctx.fillStyle='#a98a67';
-  ctx.beginPath();ctx.moveTo(350,115);ctx.lineTo(392,65);ctx.lineTo(435,115);ctx.fill();
- }else if(type==='paris'){
-  // 艾菲爾鐵塔
-  ctx.strokeStyle='#796e71';ctx.lineWidth=8;
-  ctx.beginPath();
-  ctx.moveTo(385,230);ctx.lineTo(395,75);
-  ctx.lineTo(405,230);
-  ctx.moveTo(378,190);ctx.lineTo(412,190);
-  ctx.moveTo(383,145);ctx.lineTo(407,145);
-  ctx.moveTo(390,105);ctx.lineTo(400,105);
-  ctx.stroke();
-  ctx.beginPath();ctx.moveTo(365,230);ctx.lineTo(425,230);ctx.stroke();
- }else if(type==='finland'){
-  drawTree(390,245,1.7);
-  drawTree(450,250,1.1);
- }else if(type==='newyork'){
-  ctx.fillStyle='#607d9c';
-  ctx.fillRect(365,95,55,135);
-  ctx.fillRect(375,65,35,30);
-  ctx.fillStyle='#f5e5b4';
-  for(let y=110;y<215;y+=22)
-   for(let x=375;x<410;x+=16)ctx.fillRect(x,y,7,10);
- }else if(type==='kaohsiung'){
-  // 高雄港灣與船
-  ctx.fillStyle='#7ab7d4';
-  ctx.fillRect(335,210,170,20);
-  ctx.fillStyle='#fff';
-  ctx.fillRect(365,180,90,30);
-  ctx.fillStyle='#e65d59';
-  ctx.fillRect(380,165,55,15);
-  ctx.fillStyle='#f5f5f5';
-  ctx.fillRect(420,150,5,15);
- }else if(type==='sydney'){
-  // 雪梨歌劇院
-  ctx.fillStyle='#f6f1e6';
-  for(let i=0;i<4;i++){
-   ctx.beginPath();
-   ctx.moveTo(350+i*25,220);
-   ctx.quadraticCurveTo(360+i*25,150,390+i*25,185);
-   ctx.lineTo(390+i*25,220);
-   ctx.fill();
+  // 遠方雲朵
+  ctx.fillStyle="#ffffffaa";
+  for(let i=0;i<5;i++){
+    let x=(i*210+sceneryOffset*.12)%1050-80;
+    let y=65+(i%3)*35;
+    ctx.beginPath();
+    ctx.arc(x,y,24,0,Math.PI*2);
+    ctx.arc(x+25,y-9,30,0,Math.PI*2);
+    ctx.arc(x+55,y,22,0,Math.PI*2);
+    ctx.fill();
   }
- }else if(type==='tokyo'){
-  // 東京塔
-  ctx.fillStyle='#e95b52';
-  ctx.beginPath();
-  ctx.moveTo(365,230);ctx.lineTo(395,70);ctx.lineTo(425,230);ctx.fill();
-  ctx.fillStyle='white';
-  ctx.fillRect(379,150,32,8);
-  ctx.fillRect(375,190,40,8);
- }
- ctx.restore();
+}
 
- // 雪地和道路
- ctx.fillStyle=city.ground;
- ctx.fillRect(0,300,W,220);
-
- ctx.fillStyle='#dceaf2';
- ctx.beginPath();
- ctx.moveTo(210,220);ctx.lineTo(630,220);
- ctx.lineTo(800,H);ctx.lineTo(40,H);
- ctx.fill();
-
- ctx.strokeStyle='white';ctx.lineWidth=6;
- ctx.beginPath();
- ctx.moveTo(210,220);ctx.lineTo(40,H);
- ctx.moveTo(350,220);ctx.lineTo(300,H);
- ctx.moveTo(490,220);ctx.lineTo(540,H);
- ctx.moveTo(630,220);ctx.lineTo(800,H);
- ctx.stroke();
-
- // 道路移動線
- let roadOffset=(distance*2.4)%58;
- for(let y=235+roadOffset;y<520;y+=58){
-  let p=(y-220)/300;
-  let left=210+(40-210)*p;
-  let right=630+(800-630)*p;
-  ctx.strokeStyle='#ffffffaa';
-  ctx.lineWidth=1.5+p*3;
-  ctx.beginPath();
-  ctx.moveTo(left+12*p,y);
-  ctx.lineTo(right-12*p,y);
-  ctx.stroke();
- }
-
- // 路邊聖誕樹
- drawTree(75,290,1.2);
- drawTree(180,300,.8);
- drawTree(765,290,1.2);
- drawTree(665,300,.8);
-
- // 路邊燈光
- for(let i=0;i<4;i++){
-  let y=255+i*65;
-  for(let x of [25,815]){
-   ctx.strokeStyle='#555b68';ctx.lineWidth=4;
-   ctx.beginPath();ctx.moveTo(x,y+35);ctx.lineTo(x,y);ctx.stroke();
-   ctx.beginPath();
-   ctx.moveTo(x,y);ctx.lineTo(x+(x<100?12:-12),y);
-   ctx.stroke();
-   ctx.fillStyle='#fff1a8';
-   ctx.beginPath();ctx.arc(x+(x<100?12:-12),y,5,0,7);ctx.fill();
+function drawBuilding(x,y,w,h,color){
+  ctx.fillStyle=color;
+  ctx.fillRect(x,y,w,h);
+  ctx.fillStyle="#fff4c9";
+  for(let yy=y+12;yy<y+h-8;yy+=22){
+    for(let xx=x+9;xx<x+w-6;xx+=19){
+      ctx.fillRect(xx,yy,8,10);
+    }
   }
- }
-
- // 飄雪
- for(let i=0;i<45;i++){
-  let x=(i*137+Math.floor(distance*1.3))%W;
-  let y=(i*71+Math.floor(distance*2))%310;
-  ctx.fillStyle='white';
-  ctx.beginPath();
-  ctx.arc(x,y,2+i%3,0,7);ctx.fill();
- }
-
- ctx.fillStyle='white';
- ctx.font='bold 19px system-ui';
- ctx.fillText(city.name,345,35);
 }
 
-function laneX(l,z){
- let p=(z-220)/(H-220);
- let centers=[270,420,570];
- return centers[l]+(centers[l]-420)*p*.48;
+function drawLandmark(){
+  const city=$("city").value;
+  const base=300;
+  const shift=(sceneryOffset*.18)%150;
+
+  // 背景城市建築
+  for(let i=0;i<8;i++){
+    let x=i*135-shift-40;
+    let h=75+(i%4)*25;
+    drawBuilding(x,base-h,90,h,["#9bb8c5","#a7bdc7","#8daab9"][i%3]);
+  }
+
+  if(city==="london"){
+    // 大笨鐘
+    ctx.fillStyle="#d9bd86";
+    ctx.fillRect(105,105,80,195);
+    ctx.fillStyle="#b79b6a";
+    ctx.fillRect(95,92,100,18);
+    ctx.beginPath();
+    ctx.moveTo(105,92);ctx.lineTo(145,38);ctx.lineTo(185,92);
+    ctx.fill();
+    ctx.fillStyle="#fff1c7";
+    ctx.beginPath();ctx.arc(145,145,23,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle="#765d43";ctx.lineWidth=3;
+    ctx.beginPath();ctx.arc(145,145,19,0,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(145,145);ctx.lineTo(145,131);ctx.moveTo(145,145);ctx.lineTo(157,150);ctx.stroke();
+    ctx.fillStyle="#d9bd86";
+    ctx.fillRect(122,180,46,120);
+  }
+
+  if(city==="paris"){
+    // 艾菲爾鐵塔
+    ctx.strokeStyle="#596b77";ctx.lineWidth=9;
+    ctx.beginPath();
+    ctx.moveTo(145,70);ctx.lineTo(85,300);
+    ctx.moveTo(145,70);ctx.lineTo(205,300);
+    ctx.moveTo(105,220);ctx.lineTo(185,220);
+    ctx.moveTo(120,160);ctx.lineTo(170,160);
+    ctx.moveTo(85,300);ctx.lineTo(205,300);
+    ctx.stroke();
+    ctx.fillStyle="#596b77";
+    ctx.fillRect(112,153,66,8);
+    ctx.fillRect(98,215,94,9);
+    ctx.fillRect(75,294,140,9);
+  }
+
+  if(city==="helsinki"){
+    // 赫爾辛基大教堂與圓頂
+    ctx.fillStyle="#f5f4e9";
+    ctx.fillRect(85,170,170,130);
+    ctx.fillRect(105,145,130,28);
+    for(let i=0;i<5;i++){
+      ctx.fillStyle="#e9e8dc";
+      ctx.fillRect(105+i*30,185,15,80);
+    }
+    ctx.fillStyle="#4d8c9b";
+    ctx.beginPath();ctx.ellipse(170,145,27,32,0,Math.PI,Math.PI*2);ctx.fill();
+    ctx.fillRect(165,108,10,15);
+    ctx.fillStyle="#e8e6da";
+    ctx.fillRect(160,95,20,8);
+    ctx.fillStyle="#d5e9f4";
+    ctx.fillRect(80,295,180,7);
+    // 雪地小屋
+    ctx.fillStyle="#d7e4e8";
+    ctx.fillRect(285,230,75,70);
+    ctx.fillStyle="#8aa7b3";
+    ctx.beginPath();ctx.moveTo(275,230);ctx.lineTo(322,190);ctx.lineTo(370,230);ctx.fill();
+  }
+
+  if(city==="newyork"){
+    // 摩天大樓與自由女神像輪廓
+    drawBuilding(90,95,75,205,"#647f91");
+    drawBuilding(180,55,85,245,"#526e83");
+    drawBuilding(280,125,70,175,"#7895a5");
+    ctx.fillStyle="#77a99e";
+    ctx.fillRect(390,180,12,110);
+    ctx.beginPath();ctx.arc(396,170,17,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#77a99e";
+    ctx.beginPath();ctx.moveTo(379,160);ctx.lineTo(396,115);ctx.lineTo(413,160);ctx.fill();
+  }
+
+  if(city==="kaohsiung"){
+    // 高雄 85 大樓：雙塔造型與中央高塔
+    ctx.fillStyle="#8caebc";
+    ctx.fillRect(105,135,155,165);
+    ctx.fillRect(130,95,105,40);
+    ctx.fillStyle="#d8edf3";
+    ctx.beginPath();
+    ctx.moveTo(105,135);ctx.lineTo(180,65);ctx.lineTo(260,135);
+    ctx.lineTo(225,135);ctx.lineTo(180,100);ctx.lineTo(140,135);
+    ctx.fill();
+    ctx.fillStyle="#638c9e";
+    ctx.fillRect(169,45,22,22);
+    ctx.fillStyle="#e8f7fa";
+    for(let y=150;y<285;y+=20){
+      ctx.fillRect(120,y,120,4);
+    }
+    ctx.fillStyle="#53798b";
+    ctx.fillRect(175,35,10,14);
+    // 高雄港灣色調
+    ctx.fillStyle="#8fc8d8";
+    ctx.fillRect(0,300,W,20);
+  }
+
+  if(city==="sydney"){
+    // 雪梨歌劇院
+    ctx.fillStyle="#f8f5e9";
+    for(let i=0;i<4;i++){
+      ctx.beginPath();
+      ctx.moveTo(90+i*45,285);
+      ctx.quadraticCurveTo(90+i*45,170,145+i*38,155);
+      ctx.quadraticCurveTo(135+i*40,220,130+i*40,285);
+      ctx.fill();
+    }
+    ctx.fillStyle="#d5e6ed";
+    ctx.fillRect(80,285,230,15);
+    ctx.fillStyle="#82bfd1";
+    ctx.fillRect(0,300,W,18);
+  }
+
+  if(city==="tokyo"){
+    // 東京鐵塔
+    ctx.strokeStyle="#e65d45";ctx.lineWidth=11;
+    ctx.beginPath();
+    ctx.moveTo(170,55);ctx.lineTo(100,300);
+    ctx.moveTo(170,55);ctx.lineTo(240,300);
+    ctx.moveTo(125,210);ctx.lineTo(215,210);
+    ctx.moveTo(145,145);ctx.lineTo(195,145);
+    ctx.moveTo(100,300);ctx.lineTo(240,300);
+    ctx.stroke();
+    ctx.fillStyle="#fff";
+    ctx.fillRect(135,210,70,7);
+    ctx.fillRect(150,145,40,7);
+  }
 }
 
-function character(){
- let x=laneX(lane,430);
- let y=jump?420-jump:420;
- let type=$('character').value;
- let c=characters[type];
+function drawTrees(){
+  for(let i=0;i<9;i++){
+    let x=(i*125+sceneryOffset*.65)%1100-80;
+    let y=280+(i%2)*10;
+    ctx.fillStyle="#79563c";
+    ctx.fillRect(x-5,y-35,10,45);
+    ctx.fillStyle="#17694d";
+    for(let j=0;j<3;j++){
+      ctx.beginPath();
+      ctx.moveTo(x,y-105+j*25);
+      ctx.lineTo(x-27+j*5,y-45+j*20);
+      ctx.lineTo(x+27-j*5,y-45+j*20);
+      ctx.closePath();ctx.fill();
+    }
+    ctx.fillStyle="#f7d45b";
+    ctx.beginPath();ctx.arc(x,y-107,5,0,Math.PI*2);ctx.fill();
+  }
+}
 
- ctx.save();ctx.translate(x,y);
+function drawRoad(){
+  // 地面
+  ctx.fillStyle="#e9f2f5";
+  ctx.fillRect(0,300,W,240);
 
- ctx.fillStyle='#6e899744';
- ctx.beginPath();ctx.ellipse(0,32,30,8,0,0,7);ctx.fill();
-
- ctx.fillStyle=c.body;
- ctx.beginPath();ctx.roundRect(-22,-8,44,42,15);ctx.fill();
-
- ctx.fillStyle=c.face;
- ctx.beginPath();ctx.arc(0,-28,21,0,7);ctx.fill();
-
- ctx.fillStyle='#263044';
- ctx.beginPath();
- ctx.arc(-7,-30,2.5,0,7);
- ctx.arc(7,-30,2.5,0,7);
- ctx.fill();
-
- ctx.strokeStyle='#b76c65';ctx.lineWidth=2;
- ctx.beginPath();ctx.arc(0,-23,6,.15,Math.PI-.15);ctx.stroke();
-
- if(type==='santa'){
-  ctx.fillStyle='white';
-  ctx.beginPath();ctx.arc(0,-12,15,0,Math.PI);ctx.fill();
-  ctx.fillStyle='#e94b59';
-  ctx.beginPath();ctx.moveTo(-20,-42);
-  ctx.lineTo(16,-42);ctx.lineTo(7,-65);
-  ctx.quadraticCurveTo(-4,-69,-20,-42);ctx.fill();
-  ctx.fillStyle='white';
-  ctx.beginPath();ctx.arc(7,-63,6,0,7);ctx.fill();
- }
- if(type==='snowman'){
-  ctx.fillStyle='#d94a59';
-  ctx.fillRect(-16,-50,32,8);
-  ctx.fillRect(-10,-68,20,19);
- }
- if(type==='reindeer'){
-  ctx.strokeStyle='#8c593b';ctx.lineWidth=5;
+  // 道路透視
+  ctx.fillStyle="#667d8a";
   ctx.beginPath();
-  ctx.moveTo(-10,-45);ctx.lineTo(-17,-61);
-  ctx.lineTo(-25,-66);
-  ctx.moveTo(10,-45);ctx.lineTo(17,-61);
-  ctx.lineTo(25,-66);ctx.stroke();
-  ctx.fillStyle='#c23b45';
-  ctx.beginPath();ctx.arc(0,-23,5,0,7);ctx.fill();
- }
- if(type==='elf'){
-  ctx.fillStyle='#55a879';
-  ctx.beginPath();ctx.moveTo(-20,-42);
-  ctx.lineTo(17,-42);ctx.lineTo(22,-62);
-  ctx.lineTo(-12,-53);ctx.fill();
- }
+  ctx.moveTo(300,300);ctx.lineTo(600,300);
+  ctx.lineTo(850,540);ctx.lineTo(50,540);
+  ctx.closePath();ctx.fill();
 
- ctx.fillStyle='#51404b';
- ctx.fillRect(-20,29,17,10);
- ctx.fillRect(4,29,17,10);
+  // 跑道邊緣
+  ctx.strokeStyle="#fff";
+  ctx.lineWidth=5;
+  ctx.beginPath();
+  ctx.moveTo(300,300);ctx.lineTo(50,540);
+  ctx.moveTo(600,300);ctx.lineTo(850,540);
+  ctx.stroke();
 
- ctx.restore();
+  // 跑道分隔線
+  ctx.strokeStyle="#ffffffaa";
+  ctx.lineWidth=3;
+  for(let k=1;k<=2;k++){
+    let top=300+(k*100);
+    ctx.beginPath();
+    ctx.moveTo(300+(k*100),top);
+    ctx.lineTo(300+(k*100)-125,540);
+    ctx.stroke();
+  }
+
+  // 地面橫線營造速度感
+  ctx.strokeStyle="#ffffff55";
+  ctx.lineWidth=3;
+  for(let i=0;i<8;i++){
+    let y=320+((i*34+sceneryOffset*2)%220);
+    let t=(y-300)/240;
+    let left=300-250*t;
+    let right=600+250*t;
+    ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();
+  }
+}
+
+function background(){
+  drawSky();
+  drawLandmark();
+  drawTrees();
+  drawRoad();
+
+  // 飄雪
+  for(let i=0;i<45;i++){
+    let x=(i*83+sceneryOffset*.4)%W;
+    let y=(i*47+sceneryOffset*1.2)%H;
+    ctx.fillStyle="#ffffffcc";
+    ctx.beginPath();ctx.arc(x,y,2+(i%3),0,Math.PI*2);ctx.fill();
+  }
+}
+
+function roadPosition(l,z){
+  const t=Math.max(0,Math.min(1,z));
+  const center=W/2+(l-1)*t*250;
+  const y=300+t*225;
+  return {x:center,y,scale:.22+t*.95};
 }
 
 function drawObject(o){
- let p=Math.max(0,(o.z-220)/(H-220));
- let s=.25+p*1.05;
+  const p=roadPosition(o.lane,o.z);
+  const s=p.scale;
+  ctx.save();
+  ctx.translate(p.x,p.y);
 
- ctx.save();
- ctx.translate(laneX(o.lane,o.z),o.z);
- ctx.scale(s,s);
+  if(o.type==="gift"){
+    ctx.font=`${Math.round(28*s)}px serif`;
+    ctx.textAlign="center";
+    ctx.fillText("🎁",0,-12*s);
+  }else if(o.type==="bush"){
+    ctx.fillStyle="#24734c";
+    ctx.beginPath();
+    ctx.arc(-12*s,-8*s,13*s,0,Math.PI*2);
+    ctx.arc(0,-14*s,16*s,0,Math.PI*2);
+    ctx.arc(13*s,-8*s,13*s,0,Math.PI*2);
+    ctx.fill();
+    ctx.fillStyle="#fff";
+    ctx.beginPath();ctx.arc(-5*s,-18*s,3*s,0,Math.PI*2);ctx.fill();
+  }else if(o.type==="lamp"){
+    ctx.fillStyle="#485968";
+    ctx.fillRect(-3*s,-65*s,6*s,65*s);
+    ctx.fillRect(-3*s,-65*s,22*s,5*s);
+    ctx.fillStyle="#ffe59a";
+    ctx.beginPath();ctx.arc(18*s,-62*s,8*s,0,Math.PI*2);ctx.fill();
+  }
+  ctx.restore();
+}
 
- if(o.type==='gift'){
-  ctx.fillStyle='#e94b59';
-  ctx.fillRect(-17,-26,34,30);
-  ctx.fillStyle='#ffd36a';
-  ctx.fillRect(-4,-26,8,30);
-  ctx.fillRect(-17,-15,34,7);
-  ctx.strokeStyle='#ffd36a';ctx.lineWidth=4;
+function drawCharacter(){
+  const x=laneX[lane];
+  const y=445-jump;
+  const type=$("character").value;
+  ctx.save();
+  ctx.translate(x,y);
+
+  // 影子
+  ctx.fillStyle="#26364a44";
+  ctx.beginPath();ctx.ellipse(0,22+jump*.15,28,8,0,0,Math.PI*2);ctx.fill();
+
+  if(type==="santa"){
+    roundedRect(-19,-38,38,43,10,"#d83b4d");
+    ctx.fillStyle="#fff";ctx.fillRect(-18,-5,36,8);
+    ctx.fillStyle="#f1c7a2";
+    ctx.beginPath();ctx.arc(0,-48,17,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#fff";
+    ctx.beginPath();ctx.arc(0,-37,13,0,Math.PI);ctx.fill();
+    ctx.fillStyle="#d83b4d";
+    ctx.beginPath();ctx.moveTo(-19,-55);ctx.lineTo(0,-83);ctx.lineTo(20,-55);ctx.fill();
+    ctx.fillStyle="#fff";
+    ctx.beginPath();ctx.arc(0,-82,6,0,Math.PI*2);ctx.fill();
+  }else if(type==="snowman"){
+    ctx.fillStyle="#fff";
+    ctx.beginPath();ctx.arc(0,-24,24,0,Math.PI*2);ctx.arc(0,-57,17,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#25384a";
+    ctx.beginPath();ctx.arc(-6,-60,2.5,0,Math.PI*2);ctx.arc(6,-60,2.5,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#f28b32";
+    ctx.beginPath();ctx.moveTo(0,-54);ctx.lineTo(15,-51);ctx.lineTo(0,-48);ctx.fill();
+    ctx.fillStyle="#c93b4b";ctx.fillRect(-17,-77,34,7);ctx.fillRect(-10,-96,20,20);
+  }else if(type==="reindeer"){
+    roundedRect(-19,-39,38,43,10,"#a86d43");
+    ctx.fillStyle="#a86d43";
+    ctx.beginPath();ctx.arc(0,-52,18,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle="#765039";ctx.lineWidth=5;
+    ctx.beginPath();ctx.moveTo(-10,-65);ctx.lineTo(-19,-83);ctx.lineTo(-25,-89);
+    ctx.moveTo(10,-65);ctx.lineTo(19,-83);ctx.lineTo(25,-89);ctx.stroke();
+    ctx.fillStyle="#d83b4d";
+    ctx.beginPath();ctx.arc(0,-47,5,0,Math.PI*2);ctx.fill();
+  }else{
+    roundedRect(-18,-39,36,43,9,"#329b75");
+    ctx.fillStyle="#f1c7a2";
+    ctx.beginPath();ctx.arc(0,-52,17,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#2e8b69";
+    ctx.beginPath();ctx.moveTo(-19,-55);ctx.lineTo(-13,-81);ctx.lineTo(0,-65);ctx.lineTo(13,-81);ctx.lineTo(19,-55);ctx.fill();
+    ctx.fillStyle="#fff";ctx.fillRect(-17,-41,34,6);
+  }
+
+  // 手腳
+  ctx.strokeStyle="#29394a";ctx.lineWidth=5;ctx.lineCap="round";
   ctx.beginPath();
-  ctx.arc(-7,-28,8,Math.PI,7);
-  ctx.arc(7,-28,8,Math.PI,7);
+  ctx.moveTo(-10,0);ctx.lineTo(-14,13);
+  ctx.moveTo(10,0);ctx.lineTo(14,13);
+  ctx.moveTo(-17,-26);ctx.lineTo(-27,-14);
+  ctx.moveTo(17,-26);ctx.lineTo(27,-14);
   ctx.stroke();
- }else if(o.type==='bush'){
-  ctx.fillStyle='#287d53';
-  ctx.beginPath();
-  ctx.arc(-13,-8,17,0,7);
-  ctx.arc(5,-15,20,0,7);
-  ctx.arc(19,-5,15,0,7);
-  ctx.fill();
-  ctx.fillStyle='#e84e5a';
-  ctx.beginPath();
-  ctx.arc(-7,-15,4,0,7);
-  ctx.arc(12,-8,4,0,7);
-  ctx.fill();
- }else if(o.type==='lamp'){
-  ctx.strokeStyle='#414957';ctx.lineWidth=7;
-  ctx.beginPath();
-  ctx.moveTo(0,10);ctx.lineTo(0,-72);
-  ctx.lineTo(19,-72);ctx.stroke();
-  ctx.fillStyle='#fff0a6';
-  ctx.beginPath();ctx.arc(19,-72,11,0,7);ctx.fill();
-  ctx.fillStyle='#6c7280';
-  ctx.fillRect(-10,8,20,5);
- }
- ctx.restore();
+  ctx.restore();
 }
 
 function draw(){
- drawCity();
- objects.slice().sort((a,b)=>a.z-b.z).forEach(drawObject);
- character();
+  background();
+  objects.slice().sort((a,b)=>a.z-b.z).forEach(drawObject);
+  drawCharacter();
+
+  ctx.fillStyle="#ffffff";
+  ctx.font="bold 18px system-ui";
+  ctx.textAlign="center";
+  ctx.fillText("❄ CHRISTMAS RUSH ❄",W/2,30);
 }
 
 function spawnWave(){
- // 一波可以在不同跑道同時出現禮物與障礙物
- let lanes=[0,1,2].sort(()=>Math.random()-.5);
- let count=Math.random()<.65?2:3;
-
- for(let i=0;i<count;i++){
-  let type;
-  if(i===0){
-   type=Math.random()<.5?'gift':'bush';
-  }else{
-   type=Math.random()<.55?'gift':Math.random()<.5?'lamp':'bush';
+  const lanes=[0,1,2];
+  // 隨機打亂跑道
+  for(let i=lanes.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [lanes[i],lanes[j]]=[lanes[j],lanes[i]];
   }
-  objects.push({
-   lane:lanes[i],
-   z:222,
-   type
-  });
- }
-}
 
-function showReady(){
- running=false;
- $('dialogTitle').textContent='聖誕環遊世界！';
- $('dialogText').textContent='選好角色和城市了嗎？準備再次出發！';
- $('startBtn').textContent='開始遊戲';
- $('overlay').classList.remove('hidden');
-}
-
-function endGame(){
- running=false;
- let score=Math.floor(distance);
- best=Math.max(best,score);
- localStorage.setItem('christmasBest',best);
- $('best').textContent=best;
- $('dialogTitle').textContent='這次跑了 '+score+' m！';
- $('dialogText').innerHTML='收集了 '+gifts+' 份禮物 🎁<br>想再環遊世界一次嗎？';
- $('startBtn').textContent='再玩一次';
- $('overlay').classList.remove('hidden');
+  // 每波安排禮物與障礙物
+  const count=Math.random()<.55?2:3;
+  for(let i=0;i<count;i++){
+    let type;
+    if(i===0) type="gift";
+    else type=Math.random()<.5?"bush":"lamp";
+    objects.push({
+      lane:lanes[i],
+      z:0,
+      type
+    });
+  }
 }
 
 function update(t){
- if(!running)return;
+  if(!running||paused)return;
+  const dt=Math.min((t-last)/16.67||1,2);
+  last=t;
 
- let dt=Math.min((t-last)/16.67||1,2);
- last=t;
+  speed=Math.min(2.1+distance/850,4.2);
+  distance+=speed*.12*dt;
+  sceneryOffset+=speed*dt;
 
- // 慢速起步，逐漸增加速度
- speed=Math.min(2.1+distance/650,4.2);
- distance+=speed*.12*dt;
-
- // 物件生成間隔較長
- spawn+=dt;
- if(spawn>Math.max(95,135-distance/120)){
-  spawn=0;
-  spawnWave();
- }
-
- // 延長跳躍滯空時間
- if(jump>0)jump=Math.max(0,jump-5.2*dt);
-
- for(let i=objects.length-1;i>=0;i--){
-  let o=objects[i];
-  o.z+=speed*dt;
-
-  if(o.z>390&&o.z<470&&o.lane===lane){
-   if(o.type==='gift'){
-    gifts++;
-    objects.splice(i,1);
-    continue;
-   }
-
-   // 花叢可以跳過
-   if(o.type==='bush'&&jump>35){
-    objects.splice(i,1);
-    continue;
-   }
-
-   // 路燈要切換跑道避開
-   endGame();
-   return;
+  spawnTimer+=dt;
+  if(spawnTimer>rand(95,135)){
+    spawnTimer=0;
+    spawnWave();
   }
 
-  if(o.z>570){
-   objects.splice(i,1);
-  }
- }
+  if(jump>0)jump=Math.max(0,jump-5.2*dt);
 
- $('distance').textContent=Math.floor(distance);
- $('gifts').textContent=gifts;
- draw();
- requestAnimationFrame(update);
+  for(let i=objects.length-1;i>=0;i--){
+    const o=objects[i];
+    o.z+=.012*speed*dt;
+
+    if(o.z>.88&&o.z<.98&&o.lane===lane){
+      if(o.type==="gift"){
+        gifts++;
+        objects.splice(i,1);
+        continue;
+      }
+      // 花叢可以跳過；路燈需要換跑道
+      if(o.type==="bush"&&jump>35){
+        objects.splice(i,1);
+        continue;
+      }
+      endGame();
+      return;
+    }
+
+    if(o.z>1.08)objects.splice(i,1);
+  }
+
+  $("distance").textContent=Math.floor(distance);
+  $("gifts").textContent=gifts;
+  draw();
+  requestAnimationFrame(update);
+}
+
+function showReady(){
+  running=false;
+  paused=false;
+  $("pauseBtn").disabled=true;
+  $("pauseBtn").textContent="⏸ 暫停";
+  $("dialogTitle").textContent="準備好出發了嗎？";
+  $("dialogText").innerHTML="選擇角色和城市，開始你的聖誕跑酷冒險！";
+  $("startBtn").textContent="開始遊戲";
+  $("overlay").classList.remove("hidden");
+  draw();
 }
 
 function start(){
- distance=0;
- gifts=0;
- speed=2.1;
- spawn=0;
- objects=[];
- lane=1;
- jump=0;
- running=true;
+  distance=0;
+  gifts=0;
+  speed=2.1;
+  spawnTimer=0;
+  objects=[];
+  lane=1;
+  jump=0;
+  sceneryOffset=0;
+  running=true;
+  paused=false;
 
- $('distance').textContent='0';
- $('gifts').textContent='0';
- $('overlay').classList.add('hidden');
+  $("distance").textContent="0";
+  $("gifts").textContent="0";
+  $("overlay").classList.add("hidden");
+  $("pauseBtn").disabled=false;
+  $("pauseBtn").textContent="⏸ 暫停";
 
- last=performance.now();
- draw();
- requestAnimationFrame(update);
+  last=performance.now();
+  draw();
+  requestAnimationFrame(update);
 }
 
-function act(a){
- if(!running)return;
- if(a==='left')lane=Math.max(0,lane-1);
- if(a==='right')lane=Math.min(2,lane+1);
- if(a==='jump'&&jump===0)jump=145;
+function endGame(){
+  running=false;
+  paused=false;
+  const score=Math.floor(distance);
+  best=Math.max(best,score);
+  localStorage.setItem("christmasBest",best);
+  $("best").textContent=best;
+  $("pauseBtn").disabled=true;
+  $("pauseBtn").textContent="⏸ 暫停";
+  $("dialogTitle").textContent="🎉 這次跑了 "+score+" m！";
+  $("dialogText").innerHTML="收集了 "+gifts+" 份聖誕禮物 🎁<br>再挑戰一次，看看能不能跑得更遠！";
+  $("startBtn").textContent="再玩一次";
+  $("overlay").classList.remove("hidden");
 }
 
-$('startBtn').addEventListener('click',()=>{
- if(running)return;
- if($('startBtn').textContent==='再玩一次'){
-  showReady();
-  return;
- }
- start();
+function togglePause(){
+  if(!running)return;
+  paused=!paused;
+
+  if(paused){
+    $("pauseBtn").textContent="▶ 繼續";
+    $("dialogTitle").textContent="⏸ 遊戲暫停中";
+    $("dialogText").textContent="休息一下！準備好後按下繼續。";
+    $("startBtn").textContent="繼續遊戲";
+    $("overlay").classList.remove("hidden");
+  }else{
+    $("overlay").classList.add("hidden");
+    $("pauseBtn").textContent="⏸ 暫停";
+    last=performance.now();
+    requestAnimationFrame(update);
+  }
+}
+
+function act(action){
+  if(!running||paused)return;
+  if(action==="left")lane=Math.max(0,lane-1);
+  if(action==="right")lane=Math.min(2,lane+1);
+  if(action==="jump"&&jump===0)jump=145;
+  draw();
+}
+
+$("startBtn").addEventListener("click",()=>{
+  if(running&&paused){
+    togglePause();
+    return;
+  }
+  if(!running)start();
 });
 
-document.querySelectorAll('[data-act]').forEach(b=>{
- b.addEventListener('click',()=>act(b.dataset.act));
+$("pauseBtn").addEventListener("click",togglePause);
+
+document.querySelectorAll("[data-act]").forEach(btn=>{
+  btn.addEventListener("click",()=>act(btn.dataset.act));
 });
 
-window.addEventListener('keydown',e=>{
- if(['ArrowLeft','ArrowRight','ArrowUp',' '].includes(e.key))e.preventDefault();
-
- if(!running&&e.key===' '){
-  if($('startBtn').textContent==='再玩一次')showReady();
-  else start();
- }else if(e.key==='ArrowLeft')act('left');
- else if(e.key==='ArrowRight')act('right');
- else if(e.key==='ArrowUp')act('jump');
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowLeft"){e.preventDefault();act("left")}
+  if(e.key==="ArrowRight"){e.preventDefault();act("right")}
+  if(e.key==="ArrowUp"||e.key===" "){
+    e.preventDefault();
+    if(!running&&!paused)start();
+    else act("jump");
+  }
+  if(e.key.toLowerCase()==="p")togglePause();
+  if(e.key==="Escape"&&running)togglePause();
 });
 
-let touch=null;
-canvas.addEventListener('touchstart',e=>{
- touch={
-  x:e.changedTouches[0].clientX,
-  y:e.changedTouches[0].clientY
- };
+let touchStart=null;
+canvas.addEventListener("touchstart",e=>{
+  const t=e.changedTouches[0];
+  touchStart={x:t.clientX,y:t.clientY};
 },{passive:true});
 
-canvas.addEventListener('touchend',e=>{
- if(!touch||!running)return;
- let dx=e.changedTouches[0].clientX-touch.x;
- let dy=e.changedTouches[0].clientY-touch.y;
-
- if(Math.max(Math.abs(dx),Math.abs(dy))<18){
-  touch=null;
-  return;
- }
-
- if(Math.abs(dx)>Math.abs(dy)){
-  act(dx>0?'right':'left');
- }else if(dy<0){
-  act('jump');
- }
- touch=null;
+canvas.addEventListener("touchend",e=>{
+  if(!touchStart)return;
+  const t=e.changedTouches[0];
+  const dx=t.clientX-touchStart.x;
+  const dy=t.clientY-touchStart.y;
+  if(Math.abs(dx)>25||Math.abs(dy)>25){
+    if(Math.abs(dx)>Math.abs(dy))act(dx>0?"right":"left");
+    else if(dy<0)act("jump");
+  }
+  touchStart=null;
 },{passive:true});
 
-$('city').addEventListener('change',draw);
-$('character').addEventListener('change',draw);
+$("character").addEventListener("change",draw);
+$("city").addEventListener("change",draw);
 
-draw();
-})();
+showReady();
 </script>
 </body>
 </html>
