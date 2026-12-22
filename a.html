@@ -1,92 +1,331 @@
-<! DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
-‹title>Lyrics Player</title>
-‹style>
-* { box-sizing: border-box; margin: 0;
-padding: 0; }
-body { background: #fafafa; color: #111;
-font-family: -apple-system,
-BlinkMacSystemFont, "Helvetica Neue", sans-serif; display: flex; flex-direction:
-column; align-items: center; padding: 40px 20px; }
-h1 { font-size: 20px; letter-spacing:
-3px; text-transform: uppercase; margin-bottom: 24px; color: #222; }
-•input-bar { display: flex; gap: 8px;
-width: 100%; max-width: 480px; margin-bottom: 24px; }
-input { flex: 1; padding: 10px 14px; border: 1px solid #ddd; background: #fff; font-size: 13px; outline: none; border-radius: 2px; }
-button { padding: 10px 18px; border: 1px solid #111; background: #111; color: #fff; font-size: 12px; letter-spacing: 1px; cursor: pointer; border-radius: 2px; } #player-wrap { width: 100%; max-width:
-480px; aspect-ratio: 16/9; background: #eee; margin-bottom: 28px; }
-#player { width: 100%; height: 100%; } . lyrics-wrap { width: 100%; max-width:
-480px; height: 220px; overflow: hidden; position: relative; text-align: center; border-top: 1px solid #eee; border-bottom:
-1px solid #eee; padding: 20px 0; } . lyrics-list { transition: transform
-0.35s ease; }
-. line { padding: 10px 0; color: #bbb;
-transition: all 0.3s ease; } .line .orig { font-size: 15px; } . line .trans { font-size: 12px; margin-
-top: 3px; color: #ccc; } . line.active { color: #111; font-weight: 600; transform: scale(1.05); } .line.active .trans { color: #555; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LyricSync</title>
+<style>
+:root {
+  --bg: #f5f0e8;
+  --card: #fffdf8;
+  --coffee: #806b58;
+  --text: #40382f;
+  --muted: #938779;
+  --line: #e7dfd3;
+  --matcha: #9a9b78;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, "Noto Sans TC", sans-serif;
+}
+header {
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.logo { font-size: 25px; font-weight: 800; letter-spacing: -1px; }
+.logo span { color: var(--coffee); }
+header small { color: var(--muted); }
+main {
+  max-width: 1100px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+h1 { font-size: 30px; margin-bottom: 8px; }
+.subtitle { color: var(--muted); margin-bottom: 25px; }
+.search {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+input, select, button {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px;
+  font-size: 15px;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  background: var(--card);
+  color: var(--text);
+}
+button {
+  background: var(--coffee);
+  color: white;
+  cursor: pointer;
+  border: none;
+  font-weight: 600;
+}
+button:hover { opacity: .85; }
+.layout {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 22px;
+}
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+}
+.video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #ddd5c9;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.video iframe { width: 100%; height: 100%; border: 0; }
+.video-placeholder {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.song-title { font-size: 19px; font-weight: 700; margin-top: 16px; }
+.song-info { color: var(--muted); font-size: 13px; margin-top: 6px; }
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.panel-heading h2 { font-size: 18px; margin: 0; }
+select { background: var(--card); color: var(--text); }
+.lyrics {
+  max-height: 450px;
+  overflow-y: auto;
+}
+.lyric-line {
+  padding: 15px 10px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--muted);
+}
+.lyric-line.active {
+  background: #f0eee4;
+  color: var(--text);
+  border-left: 3px solid var(--matcha);
+}
+.original { font-size: 16px; font-weight: 700; }
+.translation { font-size: 14px; margin-top: 7px; }
+.notice {
+  background: #f3eee6;
+  border-radius: 12px;
+  padding: 15px;
+  color: var(--coffee);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.controls { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+.controls button { padding: 9px 13px; font-size: 13px; }
+footer {
+  text-align: center;
+  padding: 35px;
+  color: var(--muted);
+  font-size: 12px;
+}
+@media(max-width: 760px) {
+  .layout { grid-template-columns: 1fr; }
+  .search { flex-direction: column; }
+  header { padding: 18px 20px; }
+}
 </style>
-</nead>
+</head>
 <body>
-<h1>Now Playing</h1>
-‹div class="input-bar">
-<input id="yt-id" placeholder="hL
-YouTube #H ID (151* : dQw4w9WgXcQ) ">
-<button onclick="loadVideo()">LOAD</
-Otton>
-</div>
-‹div id="player-wrap"><div id="player"></ div></div>
-‹div class="lyrics-wrap"><div
-class="lyrics-list" id="list"></div></div>
-<script src=ihttps://www.youtube.com/
-iframe_api"></script>
+
+<header>
+  <div class="logo">Lyric<span>Sync</span> ♫</div>
+  <small>Listen · Read · Understand</small>
+</header>
+
+<main>
+  <h1>讓每一句歌詞，都跟上音樂。</h1>
+  <p class="subtitle">貼上 MV 連結，開始你的歌詞之旅。</p>
+
+  <div class="search">
+    <input id="youtubeUrl" type="url"
+      placeholder="貼上 YouTube MV 網址，例如 https://www.youtube.com/watch?v=...">
+    <button onclick="loadVideo()">載入 MV</button>
+  </div>
+
+  <div class="layout">
+    <section class="panel">
+      <div class="video" id="videoBox">
+        <div class="video-placeholder">♪ 等待載入 MV ♪</div>
+      </div>
+      <div class="song-title" id="songTitle">尚未載入歌曲</div>
+      <div class="song-info" id="songInfo">貼上 YouTube 連結開始</div>
+      <div class="controls">
+        <button onclick="seek(-5)">⏪ 往前 5 秒</button>
+        <button onclick="seek(5)">往後 5 秒 ⏩</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <h2>♫ 歌詞 Lyrics</h2>
+        <select id="language" onchange="changeLanguage()">
+          <option value="zh-TW">繁體中文</option>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="es">Español</option>
+        </select>
+      </div>
+
+      <div class="notice" id="lyricNotice">
+        請先載入 MV。系統會檢查是否有這首歌曲的合法歌詞與時間資料。
+        不會使用不相干的範例歌詞。
+      </div>
+
+      <div class="lyrics" id="lyrics"></div>
+    </section>
+  </div>
+</main>
+
+<footer>LyricSync · Your music, your language.</footer>
+
 <script>
-const lyrics = I
-{ t: 0, en: "(Intro Music)", zh: "(AT
-奏）"子，
-{ t: 5, en: "Never gonna give you
-up”，zh：“永遠不會放棄你”了，
-{ t: 9, en: iNever gonna let you
-down"，zh：“永遠不會讓你失望"了，
-{ t: 14, en: iNever gonna run around
-and desert you"，zh：“永遠不會離你而去、抛棄你”
-三の
-100
-const listEl =
-document.getElementById ('list');
-lyrics. forEach(item => {
-listEl.innerHTML += '‹div
-class="line"><div class="orig">${item.en}</ div><div class="trans">${item.zh}</div></
-div>'；
-let player;
-function onYouTubeIframeAPIReady() {
-player = new YT.Player( 'player', {
-height: '100%', width: '100%', videoId:
-'dQW4W9W9XcQ });
+let player = null;
+let syncTimer = null;
+let lyricData = [];
+
+function getVideoId(url) {
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname.includes("youtu.be")) {
+      return parsed.pathname.slice(1).split("/")[0];
+    }
+    if (parsed.searchParams.get("v")) {
+      return parsed.searchParams.get("v");
+    }
+    const parts = parsed.pathname.split("/");
+    const embedIndex = parts.indexOf("embed");
+    if (embedIndex >= 0) return parts[embedIndex + 1];
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 function loadVideo() {
-const id = document.getElementById('yt- id').value.trim();
+  const url = document.getElementById("youtubeUrl").value.trim();
+  const id = getVideoId(url);
 
-if (id && player)
+  if (!id) {
+    alert("請輸入有效的 YouTube MV 網址。");
+    return;
+  }
 
-player.loadVideoById(id); }
+  document.getElementById("videoBox").innerHTML =
+    `<iframe id="ytplayer"
+      src="https://www.youtube.com/embed/${encodeURIComponent(id)}?enablejsapi=1"
+      allow="autoplay; encrypted-media; picture-in-picture"
+      allowfullscreen></iframe>`;
 
-setInterval((){ if (!player || !player.getCurrentTime) return;
+  document.getElementById("songTitle").textContent = "YouTube MV 已載入";
+  document.getElementById("songInfo").textContent = "影片 ID：" + id;
+  document.getElementById("lyricNotice").textContent =
+    "已載入影片。這個單檔版本尚未連接有授權的歌詞資料庫，因此不會猜測歌曲或顯示錯誤歌詞。";
+  document.getElementById("lyrics").innerHTML = "";
 
-const sec player.getCurrentTime(); let idx lyrics.findIndex((1, 1) => sec >= l.t && (!lyrics [i+1] || sec <
+  lyricData = [];
+  loadYouTubeApi();
+}
 
-lyrics [i+1].t)); if (idx= -1) {
+function loadYouTubeApi() {
+  if (window.YT && window.YT.Player) {
+    createPlayer();
+    return;
+  }
 
-const lines =
+  if (document.getElementById("yt-api-script")) return;
 
-document.querySelectorAll('.line'); lines.forEach(1
+  const script = document.createElement("script");
+  script.id = "yt-api-script";
+  script.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(script);
 
-l.classList.remove('active')); if (lines [idx]) lines [idx].classList.add('active');
+  window.onYouTubeIframeAPIReady = createPlayer;
+}
 
-listEl.style.transform = translateY(${-idx } 52+70)px);
+function createPlayer() {
+  const frame = document.getElementById("ytplayer");
+  if (!frame || !window.YT) return;
 
-}, 200);
+  player = new YT.Player("ytplayer", {
+    events: {
+      onReady: () => startSync()
+    }
+  });
+}
 
+function startSync() {
+  if (syncTimer) clearInterval(syncTimer);
+  syncTimer = setInterval(updateActiveLyric, 250);
+}
+
+function updateActiveLyric() {
+  if (!player || !player.getCurrentTime) return;
+  const current = player.getCurrentTime();
+
+  document.querySelectorAll(".lyric-line").forEach((line, index) => {
+    const item = lyricData[index];
+    if (!item) return;
+
+    const active = current >= item.start &&
+      current < item.end;
+
+    line.classList.toggle("active", active);
+    if (active) {
+      line.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+  });
+}
+
+function seek(seconds) {
+  if (!player || !player.getCurrentTime) return;
+  player.seekTo(Math.max(0, player.getCurrentTime() + seconds), true);
+}
+
+function changeLanguage() {
+  // 翻譯需由有授權的資料來源提供。
+  document.getElementById("lyricNotice").textContent =
+    "已選擇 " +
+    document.getElementById("language").selectedOptions[0].text +
+    "。若資料庫沒有此語言的授權翻譯，將不會顯示虛構內容。";
+}
+
+function renderLyrics(lines) {
+  lyricData = lines;
+  const container = document.getElementById("lyrics");
+  container.innerHTML = "";
+
+  lines.forEach((line, index) => {
+    const element = document.createElement("div");
+    element.className = "lyric-line";
+    element.innerHTML = `
+      <div class="original"></div>
+      <div class="translation"></div>
+    `;
+    element.querySelector(".original").textContent = line.original;
+    element.querySelector(".translation").textContent = line.translation;
+    element.addEventListener("click", () => {
+      if (player && player.seekTo) player.seekTo(line.start, true);
+    });
+    container.appendChild(element);
+  });
+}
 </script>
 
 </body>
-
 </html>
