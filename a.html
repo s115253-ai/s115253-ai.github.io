@@ -82,7 +82,7 @@ canvas{width:100%;display:block;touch-action:none}
 <main>
 <header>
 <h1>🎄 Christmas Rush</h1>
-<p>聖誕跑酷大冒險｜環遊世界的聖誕旅程！</p>
+<p style="color:white">聖誕跑酷大冒險｜環遊世界的聖誕旅程！</p>
 </header>
 
 <div class="panel">
@@ -135,7 +135,7 @@ canvas{width:100%;display:block;touch-action:none}
 </div>
 
 <div class="hint">
- 鍵盤：← → 移動・↑ 跳躍・空白鍵開始<br>
+ 鍵盤：← → 移動・↑ 跳躍・空白鍵暫停／繼續<br>
  手機：在畫面上左右或上下滑動，也可以使用按鈕
 </div>
 
@@ -636,6 +636,8 @@ function spawnWave(){
 
 function showReady(){
  running=false;
+ paused=false;
+ $('pauseBtn').textContent='⏸ 暫停';
  $('dialogTitle').textContent='準備好出發了嗎？';
  $('dialogText').innerHTML='選好角色與城市了嗎？<br>按下開始遊戲，展開聖誕冒險！';
  $('startBtn').textContent='開始遊戲';
@@ -740,12 +742,7 @@ function act(a){
  }
 }
 
-$('startBtn').addEventListener('click',()=>{
- if(running)return;
- start();
-});
-
-$('pauseBtn').addEventListener('click',()=>{
+function togglePause(){
  if(running){
   running=false;
   paused=true;
@@ -757,18 +754,35 @@ $('pauseBtn').addEventListener('click',()=>{
   last=performance.now();
   requestAnimationFrame(update);
  }
+}
+
+$('startBtn').addEventListener('click',()=>{
+ if(running)return;
+ start();
 });
+
+$('pauseBtn').addEventListener('click',togglePause);
 
 document.querySelectorAll('[data-act]').forEach(b=>{
  b.addEventListener('click',()=>act(b.dataset.act));
 });
 
 window.addEventListener('keydown',e=>{
- if(['ArrowLeft','ArrowRight','ArrowUp',' '].includes(e.key))
+ if(['ArrowLeft','ArrowRight','ArrowUp','Space'].includes(e.code)){
   e.preventDefault();
+ }
 
- if(!running&&e.key===' ')start();
- else if(e.key==='ArrowLeft')act('left');
+ // 空白鍵：開始、暫停或繼續
+ if(e.code==='Space'){
+  if(running||paused){
+   togglePause();
+  }else{
+   start();
+  }
+  return;
+ }
+
+ if(e.key==='ArrowLeft')act('left');
  else if(e.key==='ArrowRight')act('right');
  else if(e.key==='ArrowUp')act('jump');
 });
