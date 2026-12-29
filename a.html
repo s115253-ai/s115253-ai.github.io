@@ -11,7 +11,7 @@ body{
  margin:0;padding:15px;
  font-family:system-ui,sans-serif;
  color:#293448;
- background:linear-gradient(#9ddaff,#f4faff);
+ background:#225E49;
  display:flex;justify-content:center
 }
 main{width:min(1000px,100%)}
@@ -57,7 +57,7 @@ canvas{width:100%;display:block;touch-action:none}
  margin:12px 0;flex-wrap:wrap
 }
 .controls button{background:#527c9d;box-shadow:0 3px #34536c}
-.hint{text-align:center;font-size:12px;color:#607187}
+.hint{text-align:center;font-size:12px;color:#fff;margin-top:8px}
 .rules{
  margin-top:15px;padding:15px;
  background:linear-gradient(135deg,#fff8ed,#edf7ff);
@@ -82,7 +82,7 @@ canvas{width:100%;display:block;touch-action:none}
 <main>
 <header>
 <h1>🎄 Christmas Rush</h1>
-<p>聖誕跑酷大冒險｜環遊世界的聖誕旅程！</p>
+<p style="color:white">聖誕跑酷大冒險｜環遊世界的聖誕旅程！</p>
 </header>
 
 <div class="panel">
@@ -278,7 +278,6 @@ function roundedRect(x,y,w,h,r,color){
 function drawLandmark(type){
  ctx.save();
  if(type==='bigben'){
-  // 倫敦大笨鐘
   ctx.fillStyle='#9a806b';
   ctx.fillRect(105,100,65,190);
   ctx.fillStyle='#d8c4a4';
@@ -292,7 +291,6 @@ function drawLandmark(type){
   ctx.beginPath();ctx.moveTo(100,100);ctx.lineTo(137,65);
   ctx.lineTo(175,100);ctx.fill();
  }else if(type==='eiffel'){
-  // 巴黎艾菲爾鐵塔
   ctx.strokeStyle='#796c65';ctx.lineWidth=9;
   ctx.beginPath();
   ctx.moveTo(420,75);ctx.lineTo(350,290);
@@ -303,7 +301,6 @@ function drawLandmark(type){
   ctx.fillStyle='#796c65';
   ctx.beginPath();ctx.arc(420,70,8,0,7);ctx.fill();
  }else if(type==='helsinki'){
-  // 赫爾辛基大教堂
   ctx.fillStyle='#f4f4ef';
   ctx.fillRect(330,190,180,105);
   ctx.fillStyle='#d9e5eb';
@@ -317,7 +314,6 @@ function drawLandmark(type){
   ctx.fillRect(410,115,20,80);
   ctx.beginPath();ctx.arc(420,115,13,Math.PI,0);ctx.fill();
  }else if(type==='newyork'){
-  // 紐約摩天大樓
   ctx.fillStyle='#7c91a8';
   ctx.fillRect(330,90,90,200);
   ctx.fillRect(430,140,80,150);
@@ -327,7 +323,6 @@ function drawLandmark(type){
   ctx.fillStyle='#7c91a8';
   ctx.fillRect(365,55,20,35);
  }else if(type==='kaohsiung'){
-  // 高雄 85 大樓
   ctx.fillStyle='#9bb8c8';
   ctx.beginPath();
   ctx.moveTo(340,290);ctx.lineTo(355,120);
@@ -338,7 +333,6 @@ function drawLandmark(type){
   ctx.fillStyle='#7799ad';
   ctx.fillRect(370,165,55,8);
  }else if(type==='sydney'){
-  // 雪梨歌劇院
   ctx.fillStyle='#f9f6ee';
   ctx.beginPath();
   ctx.moveTo(320,270);
@@ -351,7 +345,6 @@ function drawLandmark(type){
    ctx.beginPath();ctx.moveTo(x,220);ctx.lineTo(x+15,270);ctx.stroke();
   }
  }else if(type==='tokyo'){
-  // 東京鐵塔
   ctx.fillStyle='#e87558';
   ctx.beginPath();
   ctx.moveTo(420,75);ctx.lineTo(345,290);
@@ -393,7 +386,6 @@ function background(){
  g.addColorStop(1,'#f6fcff');
  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
 
- // 月亮與星星
  ctx.fillStyle='#fff2c8';
  ctx.beginPath();ctx.arc(700,80,36,0,7);ctx.fill();
  for(let i=0;i<20;i++){
@@ -402,7 +394,6 @@ function background(){
   ctx.fillRect(x,y,3,3);
  }
 
- // 城市建築
  scene.buildings.forEach(([x,w,h,c])=>{
   let y=300-h;
   ctx.fillStyle=c;ctx.fillRect(x,y,w,h);
@@ -419,24 +410,20 @@ function background(){
 
  drawLandmark(scene.landmark);
 
- // 聖誕樹
  tree(75,290,1.1);
  tree(180,300,.75);
  tree(765,290,1.1);
  tree(665,300,.75);
 
- // 雪地
  ctx.fillStyle=scene.ground;
  ctx.fillRect(0,300,W,220);
 
- // 透視跑道
  ctx.fillStyle='#dceaf2';
  ctx.beginPath();
  ctx.moveTo(210,220);ctx.lineTo(630,220);
  ctx.lineTo(800,H);ctx.lineTo(40,H);
  ctx.fill();
 
- // 跑道邊界
  ctx.strokeStyle='white';ctx.lineWidth=6;
  ctx.beginPath();
  ctx.moveTo(210,220);ctx.lineTo(40,H);
@@ -445,7 +432,6 @@ function background(){
  ctx.moveTo(490,220);ctx.lineTo(540,H);
  ctx.stroke();
 
- // 地面移動標記
  let offset=roadMove%65;
  for(let y=230+offset;y<520;y+=65){
   let p=(y-220)/300;
@@ -459,7 +445,6 @@ function background(){
   ctx.stroke();
  }
 
- // 路旁糖果拐杖
  for(let i=0;i<6;i++){
   let y=245+i*53;
   for(let x of [18,822]){
@@ -473,7 +458,6 @@ function background(){
   }
  }
 
- // 飄雪
  for(let i=0;i<45;i++){
   let x=(i*137+Math.floor(distance*1.3))%W;
   let y=(i*71+Math.floor(distance*2))%310;
@@ -497,7 +481,6 @@ function character(){
  ctx.save();
  ctx.translate(x,y);
 
- // 影子
  ctx.fillStyle='#6e899744';
  ctx.beginPath();ctx.ellipse(0,32,30,8,0,0,7);ctx.fill();
 
@@ -576,7 +559,6 @@ function drawObject(o){
   ctx.arc(7,-28,8,Math.PI,7);
   ctx.stroke();
  }else if(o.type==='lamp'){
-  // 路燈
   ctx.fillStyle='#46566a';
   ctx.fillRect(-4,-90,8,95);
   ctx.fillRect(-4,-90,32,6);
@@ -585,7 +567,6 @@ function drawObject(o){
   ctx.fillStyle='#fff4bd66';
   ctx.beginPath();ctx.arc(28,-82,21,0,7);ctx.fill();
  }else if(o.type==='flowers'){
-  // 花叢
   ctx.fillStyle='#347b52';
   ctx.beginPath();
   ctx.arc(-20,-12,19,0,7);
@@ -617,8 +598,6 @@ function drawObject(o){
 
 function draw(){
  background();
-
- // 遠方先畫，近處後畫
  objects.slice().sort((a,b)=>a.z-b.z).forEach(drawObject);
  character();
 
@@ -628,12 +607,10 @@ function draw(){
 }
 
 function spawnWave(){
- // 每波可以在不同跑道同時出現障礙物與禮物
  let lanes=[0,1,2];
  let obstacleLane=Math.floor(Math.random()*3);
  let giftLane=Math.floor(Math.random()*3);
 
- // 避免禮物與障礙物完全重疊
  if(giftLane===obstacleLane)
   giftLane=(giftLane+1+Math.floor(Math.random()*2))%3;
 
@@ -645,7 +622,6 @@ function spawnWave(){
   type:obstacleType
  });
 
- // 有機會在第三條跑道也放置第二個障礙物
  if(Math.random()<.28){
   let otherLane=lanes.find(l=>l!==obstacleLane&&l!==giftLane);
   if(otherLane!==undefined){
@@ -657,7 +633,6 @@ function spawnWave(){
   }
  }
 
- // 禮物獨立生成，能和障礙物同時存在
  objects.push({
   lane:giftLane,
   z:222,
@@ -696,14 +671,12 @@ function update(t){
  distance+=speed*.12*dt;
  roadMove+=speed*dt;
 
- // 障礙物和禮物之間留足夠距離
  spawn+=dt;
  if(spawn>Math.max(105,155-distance/120)){
   spawn=0;
   spawnWave();
  }
 
- // 跳躍滯空時間加長
  if(jump>0){
   jump=Math.max(0,jump-2.5*dt);
  }
@@ -719,7 +692,6 @@ function update(t){
     continue;
    }
 
-   // 跳躍期間可越過地面障礙
    if(jump>28){
     objects.splice(i,1);
     continue;
