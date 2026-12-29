@@ -57,7 +57,7 @@ canvas{width:100%;display:block;touch-action:none}
  margin:12px 0;flex-wrap:wrap
 }
 .controls button{background:#527c9d;box-shadow:0 3px #34536c}
-.hint{text-align:center;font-size:12px;color:#fff;margin-top:8px}
+.hint{text-align:center;font-size:12px;color:#607187}
 .rules{
  margin-top:15px;padding:15px;
  background:linear-gradient(135deg,#fff8ed,#edf7ff);
@@ -82,7 +82,7 @@ canvas{width:100%;display:block;touch-action:none}
 <main>
 <header>
 <h1>🎄 Christmas Rush</h1>
-<p style="color:white">聖誕跑酷大冒險｜環遊世界的聖誕旅程！</p>
+<p>聖誕跑酷大冒險｜環遊世界的聖誕旅程！</p>
 </header>
 
 <div class="panel">
@@ -131,6 +131,7 @@ canvas{width:100%;display:block;touch-action:none}
  <button data-act="left">⬅ 左移</button>
  <button data-act="jump">⬆ 跳躍</button>
  <button data-act="right">右移 ➡</button>
+ <button id="pauseBtn">⏸ 暫停</button>
 </div>
 
 <div class="hint">
@@ -179,6 +180,7 @@ const $=id=>document.getElementById(id);
 const W=840,H=520;
 
 let running=false;
+let paused=false;
 let lane=1;
 let distance=0,gifts=0,speed=2.1;
 let objects=[];
@@ -267,13 +269,6 @@ const scenes={
   landmark:'tokyo'
  }
 };
-
-function roundedRect(x,y,w,h,r,color){
- ctx.fillStyle=color;
- ctx.beginPath();
- ctx.roundRect(x,y,w,h,r);
- ctx.fill();
-}
 
 function drawLandmark(type){
  ctx.save();
@@ -409,7 +404,6 @@ function background(){
  });
 
  drawLandmark(scene.landmark);
-
  tree(75,290,1.1);
  tree(180,300,.75);
  tree(765,290,1.1);
@@ -651,6 +645,8 @@ function showReady(){
 
 function endGame(){
  running=false;
+ paused=false;
+ $('pauseBtn').textContent='⏸ 暫停';
  let score=Math.floor(distance);
  best=Math.max(best,score);
  localStorage.setItem('christmasBest',best);
@@ -712,6 +708,8 @@ function update(t){
 }
 
 function start(){
+ paused=false;
+ $('pauseBtn').textContent='⏸ 暫停';
  distance=0;
  gifts=0;
  speed=2.1;
@@ -745,6 +743,20 @@ function act(a){
 $('startBtn').addEventListener('click',()=>{
  if(running)return;
  start();
+});
+
+$('pauseBtn').addEventListener('click',()=>{
+ if(running){
+  running=false;
+  paused=true;
+  $('pauseBtn').textContent='▶ 繼續';
+ }else if(paused){
+  paused=false;
+  running=true;
+  $('pauseBtn').textContent='⏸ 暫停';
+  last=performance.now();
+  requestAnimationFrame(update);
+ }
 });
 
 document.querySelectorAll('[data-act]').forEach(b=>{
